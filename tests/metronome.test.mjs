@@ -126,3 +126,10 @@ test('a same-origin stop message stops playback, other origins are ignored',asyn
   b.callbacks.message({origin:'https://tingyumusic.com',data});
   assert.equal(ids.play.classList.contains('playing'),false);
 });
+test('tool page links the three practice guides inside the section embed mode hides',()=>{
+  const tips=html.match(/<section class="tips">[\s\S]+?<\/section>/)[0];
+  for(const slug of ['how-to-use-metronome','metronome-speeding-up','flute-long-tones-metronome']){
+    assert.ok(tips.includes(`href="../../blog/${slug}.html"`),slug);
+    assert.ok(read(`blog/${slug}.html`).length>0);
+  }
+});
