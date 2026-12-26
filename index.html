@@ -338,6 +338,7 @@ footer small{color:#a89878;letter-spacing:.08em}
 <link rel="stylesheet" href="assets/storybook.css">
 <link rel="stylesheet" href="assets/storybook-player.css">
 <link rel="stylesheet" href="assets/mobile-player-tabs.css">
+<link rel="stylesheet" href="assets/tools-nav.css">
 </head>
 <body>
 
@@ -350,7 +351,15 @@ footer small{color:#a89878;letter-spacing:.08em}
       <a href="#results">學生成果</a>
       <a href="#faq">常見問題</a>
       <a href="blog/">Aria 老師碎碎念</a>
-      <a class="metro-link" href="tools/metronome/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21 9 3h5l6 18ZM5 17h13M11.5 15 21 4M16 7l3 2"/></svg>線上節拍器</a>
+      <div class="nav-tools">
+        <button type="button" class="nav-tools-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-tools-menu">實用小工具<svg class="caret" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+        <div class="nav-tools-menu" id="nav-tools-menu">
+          <div class="nav-tools-card">
+            <a href="tools/metronome/"><span class="nav-tools-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21 9 3h5l6 18ZM5 17h13M11.5 15 21 4M16 7l3 2"/></svg></span><span><b>線上節拍器</b><small>免費練琴拍速工具</small></span></a>
+            <a class="nav-tools-all" href="tools/">查看全部小工具 →</a>
+          </div>
+        </div>
+      </div>
     </div>
     <a href="#contact" class="btn btn-gold nav-cta">與我聯絡</a>
     <button class="menu-btn" aria-label="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -779,6 +788,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 }
 </script>
 <script src="assets/analytics.js" defer></script>
+<script src="assets/tools-nav.js" defer></script>
 <dialog id="recital-dialog" class="recital-dialog storybook-player" aria-labelledby="recital-dialog-title">
   <div class="recital-dialog-shell">
     <header class="recital-dialog-bar"><div><h2 id="recital-dialog-title">聽聽音樂・演奏故事集</h2><p>2026 學生音樂發表會</p></div><div class="recital-dialog-actions"><a id="recital-open-separately" href="https://2026-demo.tingyumusic.com/?guest=1" target="_blank" rel="noopener">獨立開啟 3D ↗</a><button id="recital-dialog-close" type="button" aria-label="關閉互動舞台，返回官網">闔上故事書 <span aria-hidden="true">×</span></button></div></header>

@@ -93,9 +93,6 @@ footer{background:var(--mint);color:var(--ink);border-top:2px dotted #a6bdb5;pad
 /* Feather the illustration into the mint canvas while keeping the cats white. */
 .hero-art img{mix-blend-mode:normal;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
 
-/* Free practice tool navigation entry */
-.nav-links{align-items:center}
+/* Primary navigation */
 .nav-links a{white-space:nowrap}
-.nav-links .metro-link{display:inline-flex;justify-content:center;align-items:center;gap:5px;color:var(--wine)}
 @media(min-width:861px) and (max-width:1000px){.nav-links{gap:11px;letter-spacing:0}.nav-in{gap:10px}.nav-cta{padding:8px 12px}}
-@media(max-width:860px){.nav-links{align-items:stretch}}
