@@ -13,10 +13,20 @@ test('homepage sections follow the conversion order', () => {
 });
 
 test('navigation follows the visible homepage order', () => {
-  const nav = homepage.match(/<div class="nav-links">([\s\S]*?)<\/div>/)?.[1] || '';
+  const nav = homepage.match(/<div class="nav-links">([\s\S]*?)<a href="#contact"/)?.[1] || '';
   const destinations = [...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
 
-  assert.deepEqual(destinations, ['#courses', '#teacher', '#results', '#faq', 'blog/', 'tools/metronome/']);
+  assert.deepEqual(destinations, ['#courses', '#teacher', '#results', '#faq', 'blog/', 'tools/metronome/', 'tools/']);
+});
+
+test('the practice tools live in an accessible dropdown after the journal link', () => {
+  const nav = homepage.match(/<nav>([\s\S]*?)<\/nav>/)?.[1] || '';
+
+  assert.match(nav, /Aria 老師碎碎念<\/a>\s*<div class="nav-tools">\s*<button\b[^>]*aria-haspopup="true"[^>]*aria-expanded="false"[^>]*aria-controls="nav-tools-menu"[^>]*>實用小工具/);
+  assert.match(nav, /id="nav-tools-menu">[\s\S]*href="tools\/metronome\/"[\s\S]*href="tools\/">查看全部小工具/);
+  assert.doesNotMatch(nav, /metro-link/);
+  assert.match(homepage, /href="assets\/tools-nav\.css"/);
+  assert.match(homepage, /src="assets\/tools-nav\.js"/);
 });
 
 test('situation heading offers a starting point for every learner', () => {

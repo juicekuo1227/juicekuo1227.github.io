@@ -1,0 +1,32 @@
+/* 主導覽列「實用小工具」下拉選單（首頁與 /tools/ 各頁共用）。 */
+.nav-links{align-items:center}
+.nav-tools{position:relative;display:flex}
+.nav-links .nav-tools-toggle{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;line-height:inherit;color:var(--wine);white-space:nowrap;position:relative}
+.nav-tools-toggle .caret{transition:transform .18s}
+.nav-tools.open .caret{transform:rotate(180deg)}
+.nav-tools.is-current .nav-tools-toggle::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;border-radius:50%;border-bottom:2px solid currentColor;transform:rotate(-2deg)}
+/* padding-top 是滑鼠從按鈕移到卡片時的橋，不能改成 margin，否則 hover 會中斷。 */
+.nav-tools-menu{position:absolute;top:100%;right:0;padding-top:14px;width:264px;z-index:60;visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility 0s .18s}
+.nav-tools.open .nav-tools-menu,.nav-tools:not(.js):hover .nav-tools-menu,.nav-tools:not(.js):focus-within .nav-tools-menu{visibility:visible;opacity:1;transform:none;transition:opacity .18s,transform .18s}
+.nav-tools-card{background:var(--paper);border:1px solid var(--line);border-radius:14px 11px 15px 12px;box-shadow:0 2px 0 #58462512,0 14px 30px #40594f26;padding:8px;letter-spacing:.04em;text-align:left}
+.nav-links .nav-tools-card a{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 12px;border:0;border-radius:9px;text-align:left;text-decoration:none;color:var(--ink);line-height:1.5}
+.nav-links .nav-tools-card a:hover,.nav-links .nav-tools-card a[aria-current=page]{background:#e0ebe6;color:var(--ink)}
+.nav-tools-icon{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:48% 52% 49% 51%;background:#f5dad2;color:var(--wine)}
+.nav-tools-card b{display:block;font-weight:400;font-size:15px}
+.nav-tools-card small{display:block;font-size:11px;color:var(--ink-soft)}
+.nav-links .nav-tools-card .nav-tools-all{justify-content:center;margin-top:6px;border-top:2px dotted var(--line);border-radius:0 0 9px 9px;font-size:12px;color:var(--gold-deep)}
+@media(max-width:860px){
+.nav-links{align-items:stretch;gap:0}
+/* sticky 導覽列不會跟著頁面捲動，矮螢幕要讓選單自己捲。 */
+nav.open .nav-links{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+.nav-tools{display:block;flex:none;border-top:1px solid #51403522}
+.nav-links .nav-tools-toggle{display:flex;justify-content:center;width:100%;min-height:48px;font-size:16px}
+.nav-tools.is-current .nav-tools-toggle::after{display:none}
+.nav-tools-menu{position:static;width:auto;padding:0 0 4px;transform:none;display:none}
+.nav-tools.open .nav-tools-menu{display:block}
+.nav-tools:not(.js):hover .nav-tools-menu,.nav-tools:not(.js):focus-within .nav-tools-menu{display:block}
+.nav-tools-card{box-shadow:none}
+.nav-links .nav-tools-card a{justify-content:center;min-height:48px}
+.nav-tools-card b{font-size:16px}
+.nav-links .nav-tools-card .nav-tools-all{font-size:14px}
+}
