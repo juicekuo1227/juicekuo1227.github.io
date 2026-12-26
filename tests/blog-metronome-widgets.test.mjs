@@ -30,6 +30,8 @@ test('eight beat test converts four taps to BPM and an offset', () => {
   assert.match(fast.text, /\+6 BPM/);
   const slow = tempoResult(at(60000 / 67), 72);
   assert.deepEqual([slow.diff, slow.type], [-5, 'slow']);
+  assert.match(slow.text, /^比原速慢了 5 BPM/);
+  assert.doesNotMatch(slow.text, /-/);
 });
 
 test('eight beat test rejects long pauses, double taps and missing taps', () => {

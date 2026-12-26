@@ -36,7 +36,7 @@ function tempoResult(times, target) {
     text = `比原速快了 +${diff} BPM` + (diff >= 5 ? '，屬於容易搶拍型。' : '，有一點點往前衝。');
   } else if (diff < -2) {
     type = 'slow';
-    text = `比原速慢了 ${diff} BPM` + (diff <= -5 ? '，安靜的拍子裡容易拖。' : '，稍微鬆了一點。');
+    text = `比原速慢了 ${-diff} BPM` + (diff <= -5 ? '，安靜的拍子裡容易拖。' : '，稍微鬆了一點。');
   }
   return { valid: true, actual, diff, type, text };
 }
