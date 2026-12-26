@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免費線上節拍器｜聽聽音樂 TingTing Music</title>
+<meta name="description" content="免費線上節拍器，無需下載。30–240 BPM、2/4、3/4、4/4、6/8 拍號、五種音色、首拍重音、點擊測速和視覺節拍，適合鋼琴、長笛與各種樂器練習。">
+<link rel="canonical" href="https://tingyumusic.com/tools/metronome/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="免費線上節拍器｜聽聽音樂 TingTing Music">
+<meta property="og:description" content="免費線上節拍器，無需下載。30–240 BPM、2/4、3/4、4/4、6/8 拍號、五種音色、首拍重音、點擊測速和視覺節拍，適合鋼琴、長笛與各種樂器練習。">
+<meta property="og:url" content="https://tingyumusic.com/tools/metronome/">
+<meta property="og:image" content="https://tingyumusic.com/assets/og-picturebook-20261116.jpg">
+<meta property="og:image:alt" content="聽聽音樂薄荷綠音樂貓咪插畫">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="免費線上節拍器｜聽聽音樂 TingTing Music">
+<meta name="twitter:description" content="免費線上節拍器，無需下載。30–240 BPM、2/4、3/4、4/4、6/8 拍號、五種音色、首拍重音、點擊測速和視覺節拍，適合鋼琴、長笛與各種樂器練習。">
+<meta name="twitter:image" content="https://tingyumusic.com/assets/og-picturebook-20261116.jpg">
+<script src="/assets/ga-config.js" defer></script>
+<script src="/assets/metronome.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "免費線上節拍器｜聽聽音樂 TingTing Music",
+  "url": "https://tingyumusic.com/tools/metronome/",
+  "description": "免費線上節拍器，無需下載。30–240 BPM、2/4、3/4、4/4、6/8 拍號、五種音色、首拍重音、點擊測速和視覺節拍，適合鋼琴、長笛與各種樂器練習。",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and Web Audio API",
+  "inLanguage": "zh-Hant",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "TWD"
+  },
+  "publisher": {
+    "@id": "https://tingyumusic.com/#business"
+  }
+}
+</script>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--ink)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+nav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0}
+.logo{font-family:var(--display);font-size:1.6rem;letter-spacing:.06em;display:flex;align-items:center;gap:.6rem;white-space:nowrap}
+.logo b{font-weight:600}
+.logo .em{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-deep);font-family:var(--serif);font-size:1rem}
+.nav-links{display:flex;gap:2rem;font-size:.86rem;letter-spacing:.08em;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--gold-deep)}
+.nav-cta{font-size:.74rem;padding:.7em 1.5em}
+.menu-btn{display:none;background:none;border:none;color:var(--ink);cursor:pointer}
+
+/* Approved picturebook homepage theme. */
+:root{--mint:#c6ddda;--ivory:#faf8f1;--paper:#fffdf8;--ink:#514035;--ink-soft:#65594e;--gold:#567b88;--gold-deep:#486b77;--wine:#9f4f55;--line:#d6d6c8;--hand:"LXGW WenKai TC",cursive;--serif:var(--hand);--display:var(--hand);--sans:"Noto Sans TC",sans-serif;--quote:var(--hand)}
+body{font-weight:400;line-height:1.9;background:var(--ivory)}
+:focus-visible{outline:3px solid #486b77;outline-offset:5px}
+
+
+.wrap{width:min(1200px,90vw)}
+nav{background:var(--mint);border:0;backdrop-filter:none}
+.nav-in{padding:20px 0;gap:24px}
+.logo{font-family:var(--hand);gap:11px;letter-spacing:.03em}
+.logo .em{width:42px;height:46px;border:0;color:#b07b37;font-size:43px;transform:rotate(-12deg)}
+.brand-words b{display:block;font-size:24px;line-height:1.25;font-weight:400;letter-spacing:.16em}
+.brand-words small{display:block;font-family:var(--hand);font-size:12px;letter-spacing:.08em;margin-top:5px}
+.nav-links{gap:25px;font-size:13px;color:var(--ink)}
+.nav-links a:hover{text-decoration:underline;text-underline-offset:7px;color:var(--ink)}
+.btn{border-radius:45% 55% 48% 52% / 12% 15% 13% 16%;letter-spacing:.05em;text-transform:none;font-size:14px;border-width:1.5px;padding:12px 25px;transition:background .15s,color .15s}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:#72604d;border-color:#72604d}
+.btn-gold{border-color:var(--ink);color:var(--ink)}
+.btn-gold:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.nav-cta{font-size:12px;padding:9px 19px}
+.metro-link{display:inline-flex;justify-content:center;align-items:center;gap:5px;white-space:nowrap;color:var(--wine);position:relative}
+.nav-links{align-items:center}
+.nav-links a{white-space:nowrap}
+@media(min-width:861px) and (max-width:1000px){.nav-links{gap:11px;letter-spacing:0}.nav-in{gap:10px}.nav-cta{padding:8px 12px}}
+@media(max-width:860px){.nav-links{align-items:stretch}}
+:root{--hand:"LXGW WenKai TC","Kaiti TC","STKaiti","BiauKai","Noto Serif TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.metro-link:after{position:absolute;content:"";height:4px;border-radius:50%;border-bottom:2px solid currentColor;bottom:-4px;width:100%;transform:rotate(-2deg)}
+@media(max-width:860px){
+.nav-in{flex-wrap:wrap;gap:0 14px;padding:13px 0}
+.menu-btn{display:block;padding:6px}
+.nav-cta{margin-left:auto}
+.nav-links{order:5;flex-basis:100%;display:none;flex-direction:column;gap:0;margin-top:10px}
+nav.open .nav-links{display:flex}
+.nav-links a{padding:9px;text-align:center;font-size:16px;border-top:1px solid #51403522}
+.metro-link:after{display:none}
+}
+@media(max-width:600px){.logo .em{width:25px;font-size:31px}.brand-words b{font-size:19px}.brand-words small{font-size:10px}.nav-cta{font-size:11px;padding:8px 12px}.nav-in{column-gap:10px}}
+.stage{background:var(--mint);position:relative;padding:clamp(42px,6.6vh,84px) 0 clamp(62px,9vh,100px)}
+.stage:after{content:"";position:absolute;inset:auto 0 -14px;height:28px;background:radial-gradient(ellipse at 50% 0,var(--mint) 70%,transparent 72%) 0 0/48px 26px repeat-x}
+.desk{width:min(1040px,89vw);margin:auto;display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(35px,6vw,92px);align-items:center}
+.story{text-align:center}
+.story h1,.tips h2{font:400 clamp(40px,4vw,54px)/1.4 var(--hand);letter-spacing:.08em}
+.story p{font:400 18px/1.6 var(--hand);letter-spacing:.08em;margin-top:10px}
+.scene{display:block;width:100%;margin:12px auto 0;overflow:visible}
+.paper{position:relative;isolation:isolate;background:var(--paper);border-radius:8px 5px 10px 5px/6px 10px 6px 9px;padding:42px clamp(28px,4vw,54px) 38px;box-shadow:0 2px 0 #58462519,3px 7px 0 #61797120,0 14px 22px #40594f0c}
+.paper:before{content:"";position:absolute;left:50%;top:-14px;width:119px;height:31px;transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(105deg,#fff4cc40 0 6px,transparent 6px 11px),#efd499de;clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%)}
+.beats,.speed,.meters,.extras,.actions,.vol,#meters,#accent,.actions button,#mute,.step{display:flex;align-items:center}
+.beats{justify-content:center;gap:clamp(9px,1.4vw,22px)}
+.beats b{display:grid;place-items:center;border-radius:48% 52% 49% 51%;width:39px;aspect-ratio:1;color:#566c65;background:#e0ebe6;font:500 21px Georgia,serif;transition:transform .08s}
+.beats .strong{background:#f5dad2;color:#9d4948}
+.beats .on{color:white;background:#527b7e;transform:scale(1.13)}
+.beats .strong.on{background:#b35652}
+.speed{justify-content:space-between;margin:13px auto 7px;width:92%}
+.step{justify-content:center;width:48px;height:48px;border:1.6px solid #766452;border-radius:55% 49% 50% 47%;font:28px/1 system-ui;user-select:none}
+.step:hover,#tap:hover,#meters button:hover{background-color:#f4ecdc}
+.step:disabled{opacity:.35}
+.tempo{position:relative;text-align:center;padding-bottom:5px}
+#value{font:500 clamp(76px,6.8vw,94px)/1.06 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.tempo span{display:block;font:600 13px/1.5 var(--sans);color:var(--gold-deep);letter-spacing:.16em;margin-top:0}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;display:block;cursor:pointer;background:linear-gradient(90deg,var(--gold) var(--fill),#e0ded0 var(--fill)) center/100% 5px no-repeat}
+input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#517784;border:3px solid var(--paper);box-shadow:0 0 0 1.5px #517784}
+input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#517784;border:3px solid var(--paper);box-shadow:0 0 0 1.5px #517784}
+.limits,.meters,.extras{display:flex;justify-content:space-between}
+.limits{font:13px/1.3 system-ui;color:#796f61}
+.meters{margin-top:18px;border-top:2px dotted #d9d4c4;padding-top:19px;font-size:15px;letter-spacing:.09em}
+#meters{gap:7px;width:80%}
+#meters button{flex:1;height:40px;font:20px Georgia,serif;border-radius:7px;border:1px solid #ded7c8}
+#meters button[aria-pressed=true]{background:#537680;color:white;border-color:#537680}
+.sound,.sound-picker,#listen{display:flex;align-items:center;justify-content:space-between}
+.sound{margin-top:13px;font-size:15px;letter-spacing:.09em}
+.sound-picker{width:80%;gap:7px}
+#tone,#listen{min-height:42px;border-radius:7px;font:400 15px var(--sans);color:var(--ink)}
+#tone{min-width:0;flex:1;border:1px solid #d8d1c1;background:var(--paper);padding:0 8px;cursor:pointer}
+#listen{gap:5px;justify-content:center;background:#e0ebe6;color:#355b63;padding:0 13px;white-space:nowrap}
+#listen:hover{background:#cedfd9}
+#listen:disabled{background:transparent;cursor:default}
+@media(max-width:500px){.sound{margin-top:10px}.sound-picker{gap:5px}#tone{font-size:16px;padding:0 3px}#listen{padding:0 8px;font-size:14px}}
+@media(max-width:360px){#listen svg{display:none}#listen{padding:0 5px}}
+.extras{margin:12px 0 20px;font-size:14px}
+#accent{gap:9px;min-height:42px}
+#accent i{width:36px;padding:3px;background:#c6c5bc;border-radius:20px}
+#accent i:before{display:block;content:"";width:16px;height:16px;border-radius:50%;background:var(--paper)}
+#accent[aria-checked=true] i{background:#517784}
+#accent[aria-checked=true] i:before{margin-left:auto}
+.vol{width:43%}
+#mute{padding:8px 11px 8px 4px;justify-content:center}
+#volume{min-width:0;background-size:100% 4px}
+#volume::-webkit-slider-thumb{width:16px;height:16px;border:0;box-shadow:none}
+.actions{gap:13px}
+.actions button{height:54px;justify-content:center;gap:10px;border:1.6px solid var(--ink);border-radius:43% 55% 48% 53% / 13% 14% 15% 14%;letter-spacing:.08em}
+#play{background:var(--ink);color:var(--paper);flex:1.22;font-size:19px}
+#play:hover{background:#715b4b}
+#play.playing{background:var(--wine);border-color:var(--wine)}
+#tap{flex:1;font-size:15px;user-select:none}
+button:active{transform:translateY(1px)}
+#notice{position:absolute;bottom:6px;left:0;width:100%;text-align:center;font-size:12px;color:var(--gold-deep)}
+.tips{width:min(680px,88%);margin:auto;padding:76px 0 86px}
+.tips h2{text-align:center;font-size:31px;margin-bottom:27px}
+.tips h2 span{color:#b17e37;display:inline-block;transform:rotate(-13deg);font-family:serif}
+.tool-description{margin-bottom:24px}
+.tips details{border-top:2px dotted #d6d6c8}
+.tips summary{cursor:pointer;list-style:none;padding:18px 0;font:21px/1.5 var(--hand)}
+.tips summary::-webkit-details-marker{display:none}
+.tips summary:after{content:'＋';float:right;color:var(--gold-deep)}
+.tips details[open] summary:after{content:'−'}
+.tips p{font-size:15px;color:var(--ink-soft)}
+.tips button,.tips a{display:inline-block;color:var(--gold-deep);border-bottom:1px dotted;font-size:14px;margin:12px 0 20px}
+.tips a{margin-top:26px}
+@media(max-width:860px){
+.desk{grid-template-columns:1fr;max-width:495px;gap:32px}
+.stage{padding:6px 0 48px}
+.story{display:flex;text-align:left;align-items:center;justify-content:space-between}
+.story h1{font-size:clamp(29px,7.6vw,40px)}
+.story p{font-size:clamp(13px,3.2vw,17px);letter-spacing:0;margin-top:6px}
+.scene{width:40%;margin:0 -2% 0 0}
+.paper{padding:33px 7% 35px}
+.speed{margin:8px auto 4px}
+.tips{padding-top:56px}
+.tips summary{font-size:18px}
+}
+@media(max-width:500px){
+.desk{width:91%;gap:25px}
+.paper{padding:31px 6% 33px}
+.beats{gap:12px}
+.beats b{width:34px}
+#value{font-size:74px}
+.step{width:44px;height:44px}
+.meters{margin-top:12px;padding-top:15px}
+.extras{margin:9px 0 13px}
+.actions{gap:10px}
+.actions button{height:50px;gap:7px}
+#tap{font-size:14px}
+#meters{gap:5px}
+.story p{font-size:clamp(12px,3.4vw,16px)}
+.tips h2{font-size:26px}
+}
+@media(max-width:360px){.scene{width:36%}.beats{gap:7px}.actions button{letter-spacing:0}#value{font-size:62px}.story p{font-size:11px}.nav-cta{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a href="/#top" class="logo"><span class="em" aria-hidden="true">♫</span><span class="brand-words"><b>聽聽音樂</b><small>TingTing Music</small></span></a>
+    <div class="nav-links">
+      <a href="/#courses">課程</a>
+      <a href="/#teacher">師資介紹</a>
+      <a href="/#results">學生成果</a>
+      <a href="/#faq">常見問題</a>
+      <a href="/blog/">Aria 老師碎碎念</a>
+      <a class="metro-link" href="/tools/metronome/" aria-current="page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21 9 3h5l6 18ZM5 17h13M11.5 15 21 4M16 7l3 2"/></svg>線上節拍器</a>
+    </div>
+    <a href="/#contact" class="btn btn-gold nav-cta">與我聯絡</a>
+    <button class="menu-btn" aria-label="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<main>
+<section class="stage" aria-labelledby="title">
+ <div class="desk">
+  <div class="story">
+   <div><h1 id="title">線上節拍器</h1>
+   <p>跟著小花貓，一拍一拍慢慢來。</p></div>
+   <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" role="img" aria-label="小花貓抬起前腳，跟著紅色節拍器打拍子">
+<defs>
+<filter id="crayon" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="3" result="texture"/><feDisplacementMap in="SourceGraphic" in2="texture" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<path id="note" d="M0 0v-30q10 8 9 15M0 0c-2-5-15-4-14 3s14 5 14-3" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/>
+<path id="double" d="M0 0v-24l23-5v25m0 0c-1-4-11-4-11 2 0 5 11 3 11-2M0 0c-2-4-12-3-11 2s11 2 11-2M0-18l23-5" stroke-width="4" fill="none" stroke-linejoin="round"/>
+</defs>
+<g filter="url(#crayon)" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#547781"><use href="#double" transform="translate(71 109) rotate(-21)"/><use href="#note" transform="translate(381 94) rotate(14) scale(.8)"/></g>
+<use href="#note" transform="translate(201 46) rotate(12) scale(.8)" stroke="#c97472"/>
+<use href="#double" transform="translate(271 69) rotate(12) scale(.86)" stroke="#c89342"/>
+<use href="#note" transform="translate(95 165) rotate(-18) scale(.58)" stroke="#cc9157"/>
+<path stroke="#fffdf5" stroke-width="3" d="M115 44l2 15m-9-7 16-2M423 119l-2 13m-6-8 13 2M241 98v9m-5-4h10"/>
+<path d="M54 281q75-16 169-4 114-10 192 4-22 12-189 7-114 6-172-7" fill="#82aca5" opacity=".38"/>
+<g stroke="#514035" stroke-width="3.4" fill="#fffdf6">
+<!-- Curled tail and cinnamon spots -->
+<path d="M120 269C62 301 18 244 45 215c15-16 31-5 23 8-16 22-1 42 45 24Z"/>
+<path stroke="#db9e5d" stroke-width="13" d="M51 248l-5 2m29 19-1 5M57 218l1 1"/>
+<path d="M139 143C125 165 126 184 110 209 96 230 85 248 93 266Q101 280 123 280L148 280Q157 280 162 277L190 280Q207 280 207 271Q206 265 197 261L195 220Q197 196 191 173Q188 156 181 144Z"/>
+<path stroke="none" fill="#d59c5d" d="M132 173C153 169 155 197 116 202Q125 185 132 173ZM94 233c18-7 34 1 31 18s-23 18-30 13q-6-9-1-31"/>
+<!-- One seated hind paw and one front paw resting on the ground. -->
+<path fill="none" d="M137 219Q159 232 145 261Q158 261 162 271Q163 277 158 279M166 215Q176 239 171 258Q164 266 166 277M181 272l1 7m-39-7 2 7"/>
+<g id="paw">
+<!-- A single rounded raised front paw, with its shoulder on the chest. -->
+<path d="M177 163Q198 162 214 141C224 126 243 134 239 150Q231 178 188 198"/>
+<path d="M219 140l5 4m2-10 5 5" stroke-width="2"/>
+</g>
+<g transform="rotate(-8 155 117)">
+<path d="M105 103q-6-29 0-43 18 4 30 18 20-6 42 2 17-14 30-15l-2 37c16 39-9 61-54 61-36 0-63-22-46-60Z"/>
+<path fill="#d9a061" stroke="none" d="M107 102q-4-17-1-40 15 4 29 18l17-3c1 22-21 34-49 36Z"/>
+<path fill="#eba89c" stroke-width="1.7" d="M112 88l-2-19 16 13m60 3 14-12-1 19"/>
+<path d="M157 122q5 9 11 1 5 9 10 0" fill="none" stroke-width="2"/>
+<path fill="#523c31" d="M165 119h5l-2 3Z"/>
+<g fill="#48392c" stroke="none"><ellipse cx="143" cy="112" rx="4.8" ry="5.7"/><ellipse cx="187" cy="113" rx="4.8" ry="5.7"/></g>
+<g fill="#eeaea3" stroke="none"><ellipse cx="134" cy="127" rx="10" ry="6"/><ellipse cx="195" cy="127" rx="9" ry="5"/></g>
+<path fill="none" d="M122 121l-35-6m33 14-32 3m35 4-23 9m101-25 25-3m-26 11 26 4" stroke-width="2.1"/>
+</g>
+<path d="M133 159q22 11 51 0l2 8q-26 12-55 0Z" fill="#759597" stroke-width="2.6"/>
+<circle cx="167" cy="175" r="7" fill="#e0b05c" stroke-width="2"/><path d="M167 176v5" stroke-width="2"/>
+<!-- Mechanical metronome -->
+<path d="M266 269v12h19v-12m66 0v12h20v-15" fill="#6c5240"/>
+<path d="M296 98l44-1 44 174-130 1Z" fill="#ad5249"/>
+<path d="M297 98l31-1 36 175-110 1Z" fill="#d16b5b"/>
+<path d="M302 108h21l25 128-78 1Z" fill="#594034"/>
+<path d="M309 116h8l8 100-23 1Z" fill="#f2d6a2" stroke-width="2"/>
+<path stroke-width="2" d="M308 127h6m-7 11h4m-5 11h9m-10 11h4m-5 10h12m-13 11h6m-6 10h12m-12 12h6"/>
+<path stroke="#ed9a83" stroke-width="3" d="M263 262l3-14m6 16h69m-9-160 28 132"/>
+<path d="M368 222h16v-6c11-11 14 25 0 16v-5h-15Z" fill="#e0b15b" stroke-width="2.5"/>
+<rect x="293" y="247" width="33" height="13" rx="3" fill="#f2c16b" stroke-width="2.5"/>
+<path d="M300 253h18" stroke-width="1.6"/>
+</g>
+<g stroke="#c78b49" stroke-width="4"><path d="M254 126l-15-7m20-4-9-13m110 24 13-12m-8 23 17-4"/></g>
+</g>
+<g stroke="#513e34" stroke-linecap="round" stroke-linejoin="round" id="rod" transform="rotate(-24 311 225)">
+<path d="M311 225V72" stroke-width="8"/><path d="M311 222V73" stroke-width="2.4" stroke="#f7dfaf"/>
+<path d="M299 122h24l-2 20h-20Z" stroke-width="3.3" fill="#eeb95f"/><path d="M304 128h14" stroke-width="3" stroke="#fff1be"/>
+<circle cx="311" cy="225" r="8" fill="#e9b460" stroke-width="3"/>
+</g></svg>
+
+  </div>
+  <div class="paper" role="group" aria-label="節拍器控制">
+   <div class="beats" id="beats" aria-hidden="true"></div>
+   <div class="speed">
+    <button class="step" id="minus" aria-label="減少 1 BPM">−</button>
+    <div class="tempo"><output id="value" for="bpm">80</output><span>BPM</span></div>
+    <button class="step" id="plus" aria-label="增加 1 BPM">＋</button>
+   </div>
+   <input type="range" id="bpm" min="30" max="240" step="1" value="80" aria-label="節拍速度 BPM">
+   <div class="limits"><span>30</span><span>240</span></div>
+   <div class="meters"><span>拍號</span><div id="meters" role="group" aria-label="拍號">
+    <button aria-pressed="false">2/4</button><button aria-pressed="false">3/4</button><button aria-pressed="true">4/4</button><button aria-pressed="false">6/8</button>
+   </div></div>
+   <div class="sound">
+    <label for="tone">音色</label>
+    <div class="sound-picker">
+     <select id="tone" aria-label="節拍音色">
+      <option value="classic">電子嗶聲</option>
+      <option value="wood">木魚・清脆</option>
+      <option value="drum">低鼓・厚實</option>
+      <option value="clap">拍手・短促</option>
+      <option value="bell">鈴聲・明亮</option>
+     </select>
+     <button id="listen" aria-label="試聽兩拍"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8v4m4-9v14m4-12v10m4-8v6m3-4v2"/></svg><span>試聽</span></button>
+    </div>
+   </div>
+   <div class="extras">
+    <button id="accent" role="switch" aria-checked="true"><i></i><span>首拍重音</span></button>
+    <div class="vol"><button id="mute" aria-label="靜音" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z" fill="currentColor"/><path id="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+    <input type="range" id="volume" min="0" max="100" value="65" aria-label="音量"></div>
+   </div>
+   <div class="actions">
+    <button id="play"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="symbol" d="M5 3Q5 1 7 2L21 11Q23 12 21 13L7 22Q5 23 5 21Z"/></svg><span>開始</span></button>
+    <button id="tap"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 25C9 21 2 16 4 14q1-2 6 2V7a2 2 0 0 1 4 0v7-3q3-2 4 1v2-1q3-2 4 1v1q4-1 3 4l-2 6ZM6 8H3m5-4L6 2m10 2 2-2m0 6h3"/></svg><span>點擊測速</span></button>
+   </div>
+   <p id="notice" role="status"></p>
+   <noscript><p>請啟用 JavaScript 才能使用線上節拍器。</p></noscript>
+  </div>
+ </div>
+</section>
+<section class="tips">
+ <h2><span aria-hidden="true">♫</span> 練習小筆記</h2>
+ <p class="tool-description">免費使用，免下載、免註冊。調整速度、拍號與音色，就能開始鋼琴、長笛或其他樂器的節奏練習。播放時請保持頁面開啟，切換分頁或鎖定螢幕會停止節拍器。</p>
+ <details open><summary>第一次用節拍器，從多快開始？</summary><p>試試 60 BPM，每秒剛好一拍。先跟著聲音拍手，穩定數完四小節，再挑一小段旋律來練。遇到跟不上的地方，就把速度調慢 5 BPM。</p><button id="slow">用 60 BPM 試試看 ↗</button></details>
+ <details><summary>吹長笛時聽不清楚拍子，怎麼辦？</summary><p>先選「低鼓」，按「試聽」比較重拍和輕拍。再按「開始」，吹一個長音。若手機播出的低鼓太輕，可以邊吹邊切換成「木魚」或「拍手」，找出最容易分辨的拍聲。</p></details>
+ <details><summary>怎麼跟著一首歌找速度？</summary><p>跟著歌曲的拍子，連續按「點擊測速」四到八次。節拍器會根據你點擊的間隔調整 BPM，按「開始」就能跟著練習。</p></details>
+ <details><summary>拍號要怎麼選？</summary><p>看樂譜開頭的拍號。選 2/4、3/4 或 4/4 時，每一聲代表一個四分音符。選 6/8 時，每一聲代表一個八分音符。開啟首拍重音後，第 1 聲最強，第 4 聲稍強，可以跟著數「一二三、四五六」。</p></details>
+ <a id="course-link" href="/#courses">看看聽聽音樂的鋼琴與長笛課程 →</a>
+</section>
+</main>
+
+
+</body></html>

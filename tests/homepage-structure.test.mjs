@@ -16,7 +16,7 @@ test('navigation follows the visible homepage order', () => {
   const nav = homepage.match(/<div class="nav-links">([\s\S]*?)<\/div>/)?.[1] || '';
   const destinations = [...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
 
-  assert.deepEqual(destinations, ['#courses', '#teacher', '#results', '#faq', 'blog/']);
+  assert.deepEqual(destinations, ['#courses', '#teacher', '#results', '#faq', 'blog/', 'tools/metronome/']);
 });
 
 test('situation heading offers a starting point for every learner', () => {
