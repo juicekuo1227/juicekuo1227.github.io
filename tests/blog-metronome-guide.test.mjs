@@ -26,7 +26,6 @@ test('metronome guide structured data matches the visible page', () => {
   }
 });
 
-// 預覽分支註記：封面與內文插圖為暫代圖(metronome-speeding-up/inline-2.jpg 除外)，待 Nano Banana 恢復後替換。
 const illustrations = ['cover', 'inline-1', 'inline-2']
   .map(name => `../assets/blog/how-to-use-metronome/${name}.jpg`);
 test('metronome guide illustrations are in place', () => {

@@ -19,7 +19,6 @@ test('metronome speeding-up article has no broken page or stylesheet links', () 
   }
 });
 
-// 預覽分支註記：封面與內文插圖為暫代圖(metronome-speeding-up/inline-2.jpg 除外)，待 Nano Banana 恢復後替換。
 test('metronome speeding-up article images exist', () => {
   const images = [...html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)].map(match => match[1]);
   assert.equal(images.length, 3);
