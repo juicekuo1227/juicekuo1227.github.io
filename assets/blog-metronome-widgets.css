@@ -53,3 +53,23 @@
 .mw-phase .mw-dots i.on{background:#527b7e;color:#fff}
 .mw-phase.listen .mw-dots i.on,.mw-phase.rest .mw-dots i.on{background:var(--mw-coral);color:#35231a}
 @media (prefers-reduced-motion:reduce){.mw-dots i{transition:none}.mw-dots i.on{transform:none}.mw-pad.hit{animation:none}}
+
+/* 浮動節拍器抽屜 */
+.mm[hidden]{display:none}
+.mm-panel{position:fixed;right:20px;bottom:20px;z-index:100;width:380px;height:min(620px,85vh);display:flex;flex-direction:column;overflow:hidden;background:#c6ddda;border:1px solid #b9cfc5;border-radius:20px;box-shadow:0 14px 40px rgba(65,45,30,.24)}
+.mm-bar{display:flex;align-items:center;gap:.35rem;padding:.4rem .5rem .4rem .9rem;background:#faf6ef;color:#5a4234;border-bottom:1px solid #e4d8c6;font-size:.82rem;line-height:1.4;white-space:nowrap}
+.mm-bar strong{font-family:var(--serif);font-weight:500;font-size:.95rem;margin-right:auto}
+.mm-bar a,.mm-bar button,.mm-pill{display:inline-flex;align-items:center;min-height:44px;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.mm-bar a{text-decoration:underline;text-underline-offset:4px;padding:0 .3rem}
+.mm-bar button{background:#fffdf9;border:1px solid #d9cab5;border-radius:12px;padding:0 .6rem}
+.mm-body{flex:1;min-height:0}
+.mm-body iframe{display:block;width:100%;height:100%;border:0}
+.mm-pill{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:100;display:none;padding:0 1.1rem;background:#5a4234;color:#fffdf9;border:0;border-radius:999px;box-shadow:0 8px 24px rgba(65,45,30,.28);font-size:.88rem}
+/* 收合時 iframe 要留著繼續打拍子，所以只藏起來、不移除。 */
+.mm.collapsed .mm-panel{visibility:hidden;pointer-events:none}
+.mm.collapsed .mm-pill{display:inline-flex}
+.mm a:focus-visible,.mm button:focus-visible{outline:2px solid #d97c6c;outline-offset:2px}
+@media (max-width:720px){
+.mm-panel{right:0;left:0;bottom:0;width:auto;height:74vh;height:74dvh;border-radius:20px 20px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.mm-open{padding-bottom:74vh;padding-bottom:74dvh}
+}

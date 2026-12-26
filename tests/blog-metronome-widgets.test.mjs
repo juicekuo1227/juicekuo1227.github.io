@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 
 const require = createRequire(import.meta.url);
-const { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition } = require('../assets/blog-metronome-widgets.js');
+const { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition, opensDrawer } = require('../assets/blog-metronome-widgets.js');
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
 test('beat offset is signed and measured from the nearest beat', () => {
@@ -65,4 +65,20 @@ test('widget tone names match the full metronome', () => {
   for (const [, value, name] of read('tools/metronome/index.html').matchAll(/<option value="(\w+)">([^<]+)<\/option>/g)) {
     assert.ok(widgets.includes(`['${value}', '${name}']`), name);
   }
+});
+
+test('drawer intercepts only plain left clicks on the metronome link', () => {
+  const href = '../tools/metronome/';
+  assert.equal(opensDrawer({ button: 0 }, href), true);
+  for (const e of [{ button: 1 }, { button: 0, ctrlKey: true }, { button: 0, metaKey: true }, { button: 0, shiftKey: true }]) {
+    assert.equal(opensDrawer(e, href), false);
+  }
+  assert.equal(opensDrawer({ button: 0 }, '../tools/'), false);
+});
+
+test('drawer lazily loads the embed page and tells it to stop', () => {
+  const widgets = read('assets/blog-metronome-widgets.js');
+  assert.ok(widgets.includes('frame.src = `${LINK}?embed=1`'));
+  assert.ok(widgets.includes("type: 'tingyu-metronome-stop'"));
+  assert.ok(widgets.includes('target="_blank" rel="noopener"'));
 });

@@ -52,7 +52,13 @@ function longTonePosition(index, beats) {
   };
 }
 
-const logic = { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition };
+/* 只攔一般左鍵點擊；按著修飾鍵或中鍵，照瀏覽器預設另開分頁。 */
+function opensDrawer(e, href) {
+  return href === '../tools/metronome/' && e.button === 0 && !e.defaultPrevented
+    && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+}
+
+const logic = { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition, opensDrawer };
 if (typeof module === 'object' && module.exports) module.exports = logic;
 if (typeof document === 'undefined') return;
 
@@ -138,6 +144,7 @@ function click(run, time, accent, tone) {
  */
 function play({ bpm, total = Infinity, sound, onBeat, onStop, onError }) {
   stopCurrent();
+  stopDrawer();
   const run = current = { interval: 60 / bpm, onStop, start: 0 };
   let resumed;
   try {
@@ -477,6 +484,88 @@ function longToneWidget(root) {
   draw();
   idle();
 }
+
+/* ---------- 浮動節拍器抽屜 ---------- */
+
+let drawer = null, opener = null;
+
+function stopDrawer() {
+  const frame = drawer && drawer.querySelector('iframe');
+  if (frame) frame.contentWindow.postMessage({ type: 'tingyu-metronome-stop' }, location.origin);
+}
+
+function buildDrawer() {
+  const el = document.createElement('div');
+  el.className = 'mm';
+  el.hidden = true;
+  el.innerHTML = `
+    <section class="mm-panel" role="dialog" aria-label="線上節拍器">
+      <header class="mm-bar"><strong>線上節拍器</strong>
+        <a href="${LINK}" target="_blank" rel="noopener">另開完整版 ↗</a>
+        <button type="button" data-mm="collapse">收合</button>
+        <button type="button" data-mm="close" aria-label="關閉節拍器">× 關閉</button>
+      </header>
+      <div class="mm-body"></div>
+    </section>
+    <button type="button" class="mm-pill" data-mm="expand">🎵 線上節拍器（展開）</button>`;
+  el.addEventListener('click', e => {
+    // 抽屜裡的「另開完整版」不能再被攔下來。
+    e.stopPropagation();
+    const b = e.target.closest('[data-mm]');
+    if (!b) return;
+    if (b.dataset.mm === 'close') closeDrawer(); else setCollapsed(b.dataset.mm === 'collapse');
+  });
+  document.body.appendChild(el);
+  return el;
+}
+
+function setCollapsed(collapsed) {
+  drawer.classList.toggle('collapsed', collapsed);
+  document.body.classList.toggle('mm-open', !collapsed);
+  $(drawer, collapsed ? '.mm-pill' : '[data-mm="collapse"]').focus({ preventScroll: true });
+}
+
+function openDrawer(link) {
+  stopCurrent();
+  opener = link;
+  drawer = drawer || buildDrawer();
+  drawer.hidden = false;
+  // 第一次打開（或關閉後再開）才載入節拍器。
+  if (!drawer.querySelector('iframe')) {
+    const frame = document.createElement('iframe');
+    frame.src = `${LINK}?embed=1`;
+    frame.title = '聽聽音樂線上節拍器';
+    $(drawer, '.mm-body').appendChild(frame);
+  }
+  setCollapsed(false);
+}
+
+function closeDrawer() {
+  stopDrawer();
+  drawer.querySelector('iframe')?.remove();
+  drawer.hidden = true;
+  document.body.classList.remove('mm-open');
+  if (opener) opener.focus({ preventScroll: true });
+}
+
+function onEscape() {
+  if (!drawer || drawer.hidden) return;
+  if (drawer.classList.contains('collapsed')) closeDrawer(); else setCollapsed(true);
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a');
+  if (!a || !opensDrawer(e, a.getAttribute('href'))) return;
+  e.preventDefault();
+  openDrawer(a);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') onEscape(); });
+window.addEventListener('message', e => {
+  const frame = drawer && drawer.querySelector('iframe');
+  if (!frame || e.origin !== location.origin || e.source !== frame.contentWindow) return;
+  if (e.data?.type === 'tingyu-metronome-start') stopCurrent();
+  if (e.data?.type === 'tingyu-metronome-escape') onEscape();
+});
 
 const widgets = { clap: clapWidget, test: testWidget, streak: streakWidget, longtone: longToneWidget };
 document.querySelectorAll('[data-metro-widget]').forEach(el => widgets[el.dataset.metroWidget](el));
