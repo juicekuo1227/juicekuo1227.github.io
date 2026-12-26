@@ -14,6 +14,7 @@
 <link rel="icon" href="../assets/logo.png">
 <script src="../assets/ga-config.js" defer></script>
 <link rel="stylesheet" href="../assets/blog.css">
+<link rel="stylesheet" href="../assets/blog-metronome-widgets.css">
 <script>
 window.addEventListener('load',function(){
   var link=document.createElement('link');
@@ -104,6 +105,7 @@ window.addEventListener('load',function(){
     <p>把節拍器想成跑步時在旁邊配速的人。他的速度很穩，可是腳是你的。你一興奮、一緊張，步伐照樣會衝出去，他並不會拉住你。</p>
     <p>彈琴也一樣。節拍器提供的是外部參考，你得一邊彈、一邊聽、一邊對照。耳朵一旦忙別的去了，那個「噠、噠」就只是背景聲。還在響。你沒在聽。</p>
 
+    <div class="mw" data-metro-widget="test"></div>
     <h2>常見的四個原因</h2>
     <p><strong>熟的地方衝，不熟的地方拖。</strong>練過很多次的句子，手指自己就跑起來了；到了沒把握的小節，又忽然踩煞車。整首聽下來忽快忽慢，你卻只記得「我有跟著節拍器啊」。</p>
     <p><strong>忙著找音，暫時離開了拍點。</strong>看譜、找琴鍵、想指法，每一件都要注意力。等你找到音，再回頭抓拍子，常常一急就趕過頭。</p>
@@ -136,6 +138,7 @@ window.addEventListener('load',function(){
 
     <h2>怎麼判斷可以加速了？</h2>
     <p>我建議看兩件事：同一段能不能<strong>連續三次</strong>穩穩跟上，以及彈的時候肩膀、手腕和呼吸有沒有明顯緊繃。兩個都過關，再小幅加快，例如一次加 4 BPM。</p>
+    <div class="mw" data-metro-widget="streak"></div>
     <p>一加速就開始搶拍？那就退回上一個穩定的速度。這不算失敗。只是還沒到。</p>
 
     <h2>現在就試一次</h2>
@@ -177,5 +180,6 @@ window.addEventListener('load',function(){
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 <script src="../assets/analytics.js" defer></script>
+<script src="../assets/blog-metronome-widgets.js" defer></script>
 </body>
 </html>

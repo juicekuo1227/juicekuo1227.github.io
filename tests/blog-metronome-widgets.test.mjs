@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import test from 'node:test';
+
+const require = createRequire(import.meta.url);
+const { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition } = require('../assets/blog-metronome-widgets.js');
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+
+test('beat offset is signed and measured from the nearest beat', () => {
+  assert.ok(Math.abs(beatOffset(12.95, 10, 1) + .05) < 1e-9);
+  assert.ok(Math.abs(beatOffset(13.08, 10, 1) - .08) < 1e-9);
+});
+
+test('clap feedback waits for four claps and names the tendency', () => {
+  assert.equal(judgeClaps([0, 0, 0]), null);
+  assert.equal(judgeClaps([.02, -.02, .03, 0]).type, 'steady');
+  assert.equal(judgeClaps([-.1, -.12, -.09, -.11]).type, 'early');
+  assert.equal(judgeClaps([.14, .15, .13, .16]).type, 'late');
+  assert.equal(judgeClaps([-.2, .2, -.2, .2]).type, 'uneven');
+  assert.equal(judgeClaps([.4, .4, .4, .4, 0, 0, 0, 0, 0, 0, 0, 0]).type, 'steady');
+});
+
+test('eight beat test converts four taps to BPM and an offset', () => {
+  const at = gap => [0, 1, 2, 3].map(i => i * gap);
+  assert.deepEqual([tempoResult(at(1000), 60).actual, tempoResult(at(1000), 60).type], [60, 'steady']);
+  assert.equal(tempoResult(at(60000 / 62), 60).type, 'steady');
+  const fast = tempoResult(at(60000 / 66), 60);
+  assert.deepEqual([fast.actual, fast.diff, fast.type], [66, 6, 'fast']);
+  assert.match(fast.text, /\+6 BPM/);
+  const slow = tempoResult(at(60000 / 67), 72);
+  assert.deepEqual([slow.diff, slow.type], [-5, 'slow']);
+});
+
+test('eight beat test rejects long pauses, double taps and missing taps', () => {
+  assert.equal(tempoResult([0, 1000, 4000, 5000], 60).valid, false);
+  assert.equal(tempoResult([0, 100, 1100, 2100], 60).valid, false);
+  assert.equal(tempoResult([0, 1000, 2000], 60).valid, false);
+});
+
+test('three stable runs suggest four more BPM', () => {
+  assert.equal(nextTempo(60), 64);
+});
+
+test('long tone phases follow the selected number of beats', () => {
+  assert.deepEqual(longTonePosition(0, 4), { round: 0, phase: 0, beat: 0 });
+  assert.deepEqual(longTonePosition(7, 4), { round: 0, phase: 1, beat: 3 });
+  assert.deepEqual(longTonePosition(8, 4), { round: 0, phase: 2, beat: 0 });
+  assert.deepEqual(longTonePosition(12, 4), { round: 1, phase: 0, beat: 0 });
+  assert.deepEqual(longTonePosition(5, 2), { round: 0, phase: 2, beat: 1 });
+});
+
+test('each article mounts its widgets and loads the shared files', () => {
+  const pages = { 'how-to-use-metronome': ['clap'], 'metronome-speeding-up': ['test', 'streak'], 'flute-long-tones-metronome': ['longtone'] };
+  for (const [slug, kinds] of Object.entries(pages)) {
+    const html = read(`blog/${slug}.html`);
+    assert.deepEqual([...html.matchAll(/data-metro-widget="(\w+)"/g)].map(m => m[1]), kinds);
+    assert.ok(html.includes('href="../assets/blog-metronome-widgets.css"'));
+    assert.ok(html.includes('src="../assets/blog-metronome-widgets.js"'));
+  }
+});
+
+test('widget tone names match the full metronome', () => {
+  const widgets = read('assets/blog-metronome-widgets.js');
+  for (const [, value, name] of read('tools/metronome/index.html').matchAll(/<option value="(\w+)">([^<]+)<\/option>/g)) {
+    assert.ok(widgets.includes(`['${value}', '${name}']`), name);
+  }
+});
