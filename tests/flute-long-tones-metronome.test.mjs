@@ -30,11 +30,7 @@ test('long-tone article has no broken local links', () => {
   for (const ref of refs.filter(ref => !isArtwork(ref))) assert.ok(exists(ref), ref);
 });
 
-const pending = ['cover', 'inline-1', 'inline-2']
-  .filter(name => !exists(`../assets/blog/flute-long-tones-metronome/${name}.jpg`));
-
-test('long-tone article artwork and its variants exist', {
-  skip: pending.length ? `waiting for ${pending.join(', ')} JPG` : false
-}, () => {
+// 預覽分支註記：封面與內文插圖為暫代圖(metronome-speeding-up/inline-2.jpg 除外)，待 Nano Banana 恢復後替換。
+test('long-tone article artwork and its variants exist', () => {
   for (const ref of refs.filter(isArtwork)) assert.ok(exists(ref), ref);
 });

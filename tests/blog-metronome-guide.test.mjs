@@ -10,7 +10,7 @@ test('metronome guide has no broken local links or assets', () => {
     .flatMap(m => m[1].split(',').map(part => part.trim().split(' ')[0]))
     .filter(ref => !/^(https?:|#)/.test(ref));
   assert.ok(refs.includes('../tools/metronome/'));
-  for (const ref of refs.filter(ref => !ref.endsWith('.jpg'))) {
+  for (const ref of refs) {
     let target = new URL(ref.split('#')[0], file);
     if (target.pathname.endsWith('/')) target = new URL('index.html', target);
     assert.ok(existsSync(target), `missing ${ref}`);
@@ -26,11 +26,10 @@ test('metronome guide structured data matches the visible page', () => {
   }
 });
 
+// 預覽分支註記：封面與內文插圖為暫代圖(metronome-speeding-up/inline-2.jpg 除外)，待 Nano Banana 恢復後替換。
 const illustrations = ['cover', 'inline-1', 'inline-2']
   .map(name => `../assets/blog/how-to-use-metronome/${name}.jpg`);
-const pending = illustrations.some(ref => !existsSync(new URL(ref, file)));
-
-test('metronome guide illustrations are in place', { todo: pending && 'waiting for artwork' }, () => {
+test('metronome guide illustrations are in place', () => {
   for (const ref of illustrations) {
     assert.ok(html.includes(`src="${ref}"`));
     assert.ok(existsSync(new URL(ref, file)), `missing ${ref}`);

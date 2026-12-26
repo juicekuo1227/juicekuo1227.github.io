@@ -26,5 +26,10 @@
 - [~] 9. 一對一、團體班、線上課怎麼選？三種上課方式比較 — 已下架（曾完成，檔案保留於 git 歷史，可隨時復原）
 - [x] 10. 完全看不懂五線譜，可以從哪裡開始？ — 已完成（`reading-sheet-music-start.html`）
 
+## 節拍器主題(預覽中，尚未上線；暫代插圖待替換)
+- [ ] 17. 節拍器怎麼用？初學者第一次練習指南 — 文章已寫好(`how-to-use-metronome.html`)
+- [ ] 18. 為什麼開了節拍器，彈琴還是會越彈越快？ — 文章已寫好(`metronome-speeding-up.html`)
+- [ ] 19. 長笛如何使用節拍器練習長音？ — 文章已寫好(`flute-long-tones-metronome.html`)
+
 ## 在地主題
 - [x] 11. 在台北幫孩子找長笛老師，這 5 件事比學歷重要 — 已完成（`taipei-flute-teacher-guide.html`）
