@@ -12,6 +12,14 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let ctx, master, running=false, lastVolume=65, count=4, accented=true;
 let playbackId=0;
 let next=0, serial=0, timer, frame, events=[], lastBeat, taps=[], tipTimer;
+// 嵌在文章的浮動抽屜裡時，用訊息和外層頁面協調。
+const embedded = !!window.parent && window.parent!==window;
+function tellParent(type){
+  if(embedded) window.parent.postMessage({type},window.location.origin);
+}
+window.addEventListener('message',e=>{
+  if(e.origin===window.location.origin && e.data?.type==='tingyu-metronome-stop') stop();
+});
 const interval = () => 60 / Number($('bpm').value);
 const mark = n => Array.from($('beats').children).forEach((b,i)=>{
   b.classList.toggle('on',i===n);
@@ -113,6 +121,7 @@ async function testTone(){
   if(running) return;
   if(+$('volume').value===0){notice('目前已靜音，請先調整音量。');return;}
   const id=auditionId;
+  tellParent('tingyu-metronome-start');
   try{
     ctx ||= new (window.AudioContext || window.webkitAudioContext)();
     await ctx.resume();
@@ -183,6 +192,7 @@ async function start(){
   $('listen').querySelector('span').textContent='播放中';
   $('listen').setAttribute('aria-label','播放中，可直接換音色');
   running=true;
+  tellParent('tingyu-metronome-start');
   const id=++playbackId;
   try{
     ctx ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -233,6 +243,7 @@ $('slow').onclick=()=>{
 };
 document.addEventListener('keydown',e=>{
   if(e.code==='Space' && e.target===document.body && !e.repeat){e.preventDefault();$('play').click();}
+  if(e.key==='Escape' && embedded){tellParent('tingyu-metronome-escape');return;}
   if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');stop();}
 });
 window.addEventListener('pagehide',stop);

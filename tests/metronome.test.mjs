@@ -53,6 +53,7 @@ function browser() {
   const storage=new Map();
   const globals=vm.createContext({window,document,matchMedia:()=>({matches:false}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},performance:{now:()=>now},localStorage:{setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)}});
   vm.runInContext(script,globals);
+  window.location.origin='https://tingyumusic.com';
   return {ids,audio,tracking,storage,callbacks,document,setTime:t=>now=t,setResume:fn=>resume=fn,eval:code=>vm.runInContext(code,globals)};
 }
 test('controls clamp BPM, tap tempo, switch meters and mute/restore',()=>{
@@ -106,4 +107,29 @@ test('rapid start-stop-start ignores stale audio resume',async()=>{
   const current=b.ids.play.onclick();
   resolve[0]();await stale;assert.equal(b.audio.length,0);
   resolve[1]();await current;assert.equal(b.audio.length,1);
+});
+test('embed mode hides page chrome only when ?embed=1',()=>{
+  const inline=html.match(/<script>(if\(new URLSearchParams[\s\S]+?)<\/script>/)[1];
+  for(const [search,expected] of [['?embed=1',['is-embed']],['',[]],['?embed=0',[]]]){
+    const added=[];
+    vm.runInNewContext(inline,{URLSearchParams,location:{search},document:{documentElement:{classList:{add:c=>added.push(c)}}}});
+    assert.deepEqual(added,expected);
+  }
+  assert.match(html,/\.is-embed nav,\.is-embed \.crumbs,\.is-embed \.story,\.is-embed \.tips/);
+});
+test('a same-origin stop message stops playback, other origins are ignored',async()=>{
+  const b=browser(),{ids}=b;
+  await ids.play.onclick();
+  const data={type:'tingyu-metronome-stop'};
+  b.callbacks.message({origin:'https://example.com',data});
+  assert.equal(ids.play.classList.contains('playing'),true);
+  b.callbacks.message({origin:'https://tingyumusic.com',data});
+  assert.equal(ids.play.classList.contains('playing'),false);
+});
+test('tool page links the three practice guides inside the section embed mode hides',()=>{
+  const tips=html.match(/<section class="tips">[\s\S]+?<\/section>/)[0];
+  for(const slug of ['how-to-use-metronome','metronome-speeding-up','flute-long-tones-metronome']){
+    assert.ok(tips.includes(`href="../../blog/${slug}.html"`),slug);
+    assert.ok(read(`blog/${slug}.html`).length>0);
+  }
 });

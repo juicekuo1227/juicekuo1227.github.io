@@ -18,6 +18,7 @@
 <meta name="twitter:title" content="免費線上節拍器｜聽聽音樂 TingTing Music">
 <meta name="twitter:description" content="免費線上節拍器，無需下載。30–240 BPM、2/4、3/4、4/4、6/8 拍號、五種音色、首拍重音、點擊測速和視覺節拍，適合鋼琴、長笛與各種樂器練習。">
 <meta name="twitter:image" content="https://tingyumusic.com/assets/og-picturebook-20261116.jpg">
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('is-embed');</script>
 <script src="/assets/ga-config.js" defer></script>
 <script src="/assets/metronome.js" defer></script>
 <script src="/assets/tools-nav.js" defer></script>
@@ -205,6 +206,27 @@ button:active{transform:translateY(1px)}
 .crumbs a{display:inline-block;padding:8px 0;text-decoration:underline dotted;text-underline-offset:5px}
 @media(max-width:860px){.crumbs{width:100%;max-width:495px;padding:0 4.5vw;margin-bottom:4px}}
 </style>
+<style>
+/* ?embed=1：文章裡的浮動抽屜只需要節拍器本體。 */
+.is-embed nav,.is-embed .crumbs,.is-embed .story,.is-embed .tips,.is-embed .stage:after{display:none}
+.is-embed body{background:var(--mint)}
+.is-embed .stage{padding:18px 0 14px}
+.is-embed .desk{display:block;width:calc(100% - 24px);max-width:460px;margin:auto}
+.is-embed .paper{padding:20px 16px 28px}
+.is-embed .speed{margin:4px auto 2px}
+.is-embed #value{font-size:64px}
+.is-embed .meters{margin-top:8px;padding-top:10px}
+.is-embed .extras{margin:6px 0 10px}
+.is-embed .actions button{height:48px}
+.reading{margin-top:44px}
+.reading h3{font:400 23px/1.5 var(--hand);text-align:center;margin-bottom:16px}
+.reading ul{list-style:none;display:grid;gap:12px}
+.tips .reading a{display:block;margin:0;padding:15px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+.tips .reading a:hover{background:#f4ecdc}
+.reading small{display:block;font-size:12px;letter-spacing:.1em;color:var(--gold-deep)}
+.reading b{display:block;font:400 19px/1.6 var(--hand)}
+.reading span{display:block;font-size:13px;color:var(--ink-soft)}
+</style>
 <link rel="stylesheet" href="/assets/tools-nav.css"></head>
 <body>
 <nav>
@@ -342,6 +364,14 @@ button:active{transform:translateY(1px)}
  <details><summary>吹長笛時聽不清楚拍子，怎麼辦？</summary><p>先選「低鼓」，按「試聽」比較重拍和輕拍。再按「開始」，吹一個長音。若手機播出的低鼓太輕，可以邊吹邊切換成「木魚」或「拍手」，找出最容易分辨的拍聲。</p></details>
  <details><summary>怎麼跟著一首歌找速度？</summary><p>跟著歌曲的拍子，連續按「點擊測速」四到八次。節拍器會根據你點擊的間隔調整 BPM，按「開始」就能跟著練習。</p></details>
  <details><summary>拍號要怎麼選？</summary><p>看樂譜開頭的拍號。選 2/4、3/4 或 4/4 時，每一聲代表一個四分音符。選 6/8 時，每一聲代表一個八分音符。開啟首拍重音後，第 1 聲最強，第 4 聲稍強，可以跟著數「一二三、四五六」。</p></details>
+ <div class="reading">
+  <h3>搭配節拍器的練習指南</h3>
+  <ul>
+   <li><a href="../../blog/how-to-use-metronome.html"><small>入門基礎</small><b>節拍器怎麼用？初學者第一次練習指南</b><span>聽拍、拍手、演奏，三步完成第一次練習。</span></a></li>
+   <li><a href="../../blog/metronome-speeding-up.html"><small>給成人學習者</small><b>為什麼開了節拍器，彈琴還是會越彈越快？</b><span>找出自己在哪裡加速，把節奏練穩。</span></a></li>
+   <li><a href="../../blog/flute-long-tones-metronome.html"><small>長笛練習</small><b>長笛如何使用節拍器練習長音？</b><span>把聽拍、吹奏、休息排進固定的拍子裡。</span></a></li>
+  </ul>
+ </div>
  <a id="course-link" href="/#courses">看看聽聽音樂的鋼琴與長笛課程 →</a>
 </section>
 </main>
