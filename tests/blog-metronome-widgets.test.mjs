@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 
 const require = createRequire(import.meta.url);
-const { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition, opensDrawer } = require('../assets/blog-metronome-widgets.js');
+const { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition, opensDrawer, drawerTrigger } = require('../assets/blog-metronome-widgets.js');
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
 test('beat offset is signed and measured from the nearest beat', () => {
@@ -83,4 +83,21 @@ test('drawer lazily loads the embed page and tells it to stop', () => {
   assert.ok(widgets.includes('frame.src = `${LINK}?embed=1`'));
   assert.ok(widgets.includes("type: 'tingyu-metronome-stop'"));
   assert.ok(widgets.includes('target="_blank" rel="noopener"'));
+});
+
+test('drawer trigger names the kind of link that opened it', () => {
+  const link = (widget, btn) => ({ closest: () => widget ? {} : null, classList: { contains: () => btn } });
+  assert.equal(drawerTrigger(link(true, false)), 'widget_link');
+  assert.equal(drawerTrigger(link(false, true)), 'cta_button');
+  assert.equal(drawerTrigger(link(false, false)), 'inline_link');
+});
+
+test('widget events are limited to the agreed names and fixed category values', () => {
+  const widgets = read('assets/blog-metronome-widgets.js');
+  const names = [...widgets.matchAll(/trackOnce\('([^']+)'/g)].map(match => match[1]);
+  assert.deepEqual(names.sort(), ['blog_widget_complete', 'blog_widget_start', 'metronome_drawer_fullpage_click', 'metronome_drawer_open']);
+  const types = call => [...widgets.matchAll(new RegExp(call + "\\('([^']+)'\\)", 'g'))].map(match => match[1]);
+  assert.deepEqual([...new Set(types('widgetStart'))].sort(), ['beginner_clap', 'flute_long_tone', 'stability_checklist', 'tempo_drift_test']);
+  assert.deepEqual(types('widgetComplete').sort(), ['stability_checklist', 'tempo_drift_test']);
+  assert.match(widgets, /tracked\.has\(key\) \|\| typeof window\.gtag !== 'function'/);
 });

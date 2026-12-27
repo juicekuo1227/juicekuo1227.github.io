@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const scriptPath = new URL('../assets/analytics.js', import.meta.url);
 
-function loadAnalytics({ home = true } = {}) {
+function loadAnalytics({ home = true, path, search = '', details = [] } = {}) {
   let source;
   try {
     source = readFileSync(scriptPath, 'utf8');
@@ -31,13 +31,16 @@ function loadAnalytics({ home = true } = {}) {
     },
     body: { scrollHeight: 400 },
     addEventListener(type, handler) { documentListeners[type] = handler; },
-    querySelectorAll(selector) { return selector === '.faq-item' && home ? [faq] : []; }
+    querySelectorAll(selector) {
+      if (selector === 'main details') return details;
+      return selector === '.faq-item' && home ? [faq] : [];
+    }
   };
   const window = {
     document,
     innerHeight: 100,
     scrollY: 0,
-    location: { pathname: home ? '/' : '/blog/what-age-start-flute.html', search: '', hostname: 'localhost' },
+    location: { pathname: path ?? (home ? '/' : '/blog/what-age-start-flute.html'), search, hostname: 'localhost' },
     gtag(command, name, params) { events.push({ command, name, params }); },
     addEventListener(type, handler) { windowListeners[type] = handler; },
     requestAnimationFrame(handler) { handler(); }
@@ -53,7 +56,7 @@ function loadAnalytics({ home = true } = {}) {
     documentListeners.click({ target: { closest: selector => selector === 'a' ? anchor : null } });
   }
 
-  return { events, faq, faqListeners, window, windowListeners, click };
+  return { events, faq, faqListeners, documentListeners, window, windowListeners, click };
 }
 
 function named(events, name) {
@@ -156,4 +159,53 @@ test('scroll_depth emits each 25 percent threshold once', () => {
   assert.deepEqual(named(page.events, 'scroll_depth').map(event => event.params.percent_scrolled), [
     25, 50, 75, 100
   ]);
+});
+
+const TOOL_PATHS = ['/tools/', '/tools/metronome/', '/tools/virtual-piano/'];
+
+test('tool pages report Line, Instagram and contact nav with their own link_location', () => {
+  for (const path of TOOL_PATHS) {
+    const page = loadAnalytics({ home: false, path });
+    page.click({ href: '/#contact' });
+    page.click({ href: 'https://line.me/R/ti/p/%40897rgmut' }, { footer: true });
+    page.click({ href: 'https://www.instagram.com/ting.ting.music/' }, { footer: true });
+
+    const common = { page_type: 'tools', page_path: path };
+    assert.deepEqual(named(page.events, 'contact_nav_click')[0].params, { link_location: 'tools_nav', ...common }, path);
+    assert.deepEqual(named(page.events, 'generate_lead')[0].params, { method: 'line', link_location: 'tools_footer', ...common }, path);
+    assert.deepEqual(named(page.events, 'contact_click')[0].params, { method: 'instagram', link_location: 'tools_footer', ...common }, path);
+  }
+});
+
+test('tool cards report tool_card_click with the tool name', () => {
+  const page = loadAnalytics({ home: false, path: '/tools/' });
+  page.click({ 'data-tool': 'virtual_piano', href: '/tools/virtual-piano/' });
+
+  assert.deepEqual(named(page.events, 'tool_card_click').map(event => event.params), [
+    { tool_name: 'virtual_piano', page_type: 'tools', page_path: '/tools/' }
+  ]);
+});
+
+test('a FAQ that starts open is not counted until the reader reopens it', () => {
+  let toggle;
+  const item = {
+    open: true,
+    addEventListener(type, handler) { toggle = handler; },
+    querySelector: () => ({ textContent: '從多快開始？' })
+  };
+  const page = loadAnalytics({ home: false, path: '/tools/metronome/', details: [item] });
+
+  toggle();
+  assert.equal(named(page.events, 'faq_open').length, 0);
+  item.open = false; toggle();
+  item.open = true; toggle();
+  assert.deepEqual(named(page.events, 'faq_open').map(event => event.params), [{ question: '從多快開始？' }]);
+});
+
+test('the embedded metronome attaches no analytics listeners', () => {
+  const page = loadAnalytics({ home: false, path: '/tools/metronome/', search: '?embed=1' });
+
+  assert.deepEqual(Object.keys(page.documentListeners), []);
+  assert.deepEqual(Object.keys(page.windowListeners), []);
+  assert.equal(page.events.length, 0);
 });

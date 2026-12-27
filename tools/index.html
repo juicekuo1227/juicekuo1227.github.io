@@ -142,14 +142,14 @@ nav.open .nav-links{display:flex}
     <h2>線上節拍器</h2>
     <p>先慢慢數穩，再一點一點加快。鋼琴、長笛和其他樂器都適用。</p>
     <ul class="tool-tags"><li>30–240 BPM 調速</li><li>拍號切換</li><li>免安裝・免費</li></ul>
-    <a class="btn btn-solid" href="/tools/metronome/">開始使用節拍器 →</a>
+    <a class="btn btn-solid" data-tool="metronome" href="/tools/metronome/">開始使用節拍器 →</a>
   </li>
   <li class="tool-card">
     <span class="nav-tools-icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v16H3zM9 13v7m6-7v7M7 4v9h4V4m2 0v9h4V4"/></svg></span>
     <h2>虛擬鋼琴</h2>
     <p>點一下琴鍵，聽聽這個音。從中央 Do 開始，認識黑鍵和白鍵。</p>
     <ul class="tool-tags"><li>觸控・鍵盤都能彈</li><li>音名標示</li><li>免安裝・免費</li></ul>
-    <a class="btn btn-solid" href="/tools/virtual-piano/">開始彈琴 →</a>
+    <a class="btn btn-solid" data-tool="virtual_piano" href="/tools/virtual-piano/">開始彈琴 →</a>
   </li>
 </ul>
 </main>
@@ -176,5 +176,6 @@ document.getElementById('year').textContent=new Date().getFullYear();
   document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});
 })();
 </script>
+<script src="/assets/analytics.js" defer></script>
 </body>
 </html>

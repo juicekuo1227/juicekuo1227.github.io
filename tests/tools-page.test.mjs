@@ -59,3 +59,15 @@ test('the tool pages share the dropdown, mark the current page and link back', (
   assert.match(piano, /aria-label="麵包屑">.*href="\/">首頁.*href="\/tools\/">實用小工具.*aria-current="page">虛擬鋼琴/);
   assert.doesNotMatch(piano, /metronome\.js/);
 });
+
+test('every tool page loads GA config, then analytics, and the homepage keeps the site verification meta', () => {
+  // GSC 驗證 meta 只放首頁，工具頁原本就沒有。
+  assert.match(read('index.html'), /<meta name="google-site-verification" content="[^"]+"/);
+  for (const html of [page, metronome, piano]) {
+    const config = html.indexOf('<script src="/assets/ga-config.js" defer></script>');
+    const analytics = html.indexOf('<script src="/assets/analytics.js" defer></script>');
+    assert.ok(config > 0 && analytics > config);
+  }
+  assert.match(page, /data-tool="metronome" href="\/tools\/metronome\/"/);
+  assert.match(page, /data-tool="virtual_piano" href="\/tools\/virtual-piano\/"/);
+});

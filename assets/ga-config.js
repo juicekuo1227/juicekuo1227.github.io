@@ -17,5 +17,8 @@ function gtag(){window.dataLayer.push(arguments);}
   gtag('js', new Date());
   var config = {};
   if (internal) config.traffic_type = 'internal';
+  // 文章裡的浮動抽屜用 iframe 載入節拍器，那不算一次瀏覽；工具本身的事件照送。
+  if (/^\/tools\/metronome\/(index\.html)?$/.test(window.location.pathname)
+      && new URLSearchParams(window.location.search).get('embed') === '1') config.send_page_view = false;
   gtag('config', 'G-JE1G1W4X4V', config);
 })();
