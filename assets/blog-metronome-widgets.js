@@ -58,9 +58,29 @@ function opensDrawer(e, href) {
     && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 }
 
-const logic = { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition, opensDrawer };
+/* 抽屜是從哪種連結打開的。 */
+function drawerTrigger(link) {
+  if (link.closest('[data-metro-widget]')) return 'widget_link';
+  return link.classList.contains('btn') ? 'cta_button' : 'inline_link';
+}
+
+const logic = { beatOffset, judgeClaps, tempoResult, nextTempo, longTonePosition, opensDrawer, drawerTrigger };
 if (typeof module === 'object' && module.exports) module.exports = logic;
 if (typeof document === 'undefined') return;
+
+/* ---------- 追蹤 ---------- */
+
+const tracked = new Set();
+
+/* 每次載頁、同一種互動只送一次。參數只放固定的分類字串，不放速度、點擊時間或按鍵。 */
+function trackOnce(name, params = {}) {
+  const key = name + (params.widget_type || '');
+  if (tracked.has(key) || typeof window.gtag !== 'function') return;
+  tracked.add(key);
+  window.gtag('event', name, params);
+}
+const widgetStart = type => trackOnce('blog_widget_start', { widget_type: type });
+const widgetComplete = type => trackOnce('blog_widget_complete', { widget_type: type });
 
 /* ---------- 聲音 ---------- */
 
@@ -252,6 +272,7 @@ function clapWidget(root) {
   const reset = () => { offsets = []; out.textContent = run ? '聽兩拍，準備好就跟著拍。' : '按「開始聽拍」，先聽再拍。'; };
 
   function start() {
+    widgetStart('beginner_clap');
     run = play({
       bpm,
       sound: i => ({ accent: i % meter === 0 }),
@@ -330,6 +351,7 @@ function testWidget(root) {
     const result = tempoResult(taps, bpm);
     if (!result.valid) return retry();
     stage = 'done';
+    widgetComplete('tempo_drift_test');
     stopCurrent();
     pad.disabled = true;
     pad.hidden = true;
@@ -343,6 +365,7 @@ function testWidget(root) {
   }
 
   function start() {
+    widgetStart('tempo_drift_test');
     stopCurrent();
     reset();
     stage = 'listen';
@@ -409,10 +432,13 @@ function streakWidget(root) {
   }
   const clear = () => checks.forEach(c => c.setAttribute('aria-pressed', 'false'));
   checks.forEach(c => c.addEventListener('click', () => {
+    widgetStart('stability_checklist');
     c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
     update();
+    if (root.classList.contains('complete')) widgetComplete('stability_checklist');
   }));
   root.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    widgetStart('stability_checklist');
     bpm = Math.min(200, Math.max(40, bpm + Number(b.dataset.step)));
     clear();
     update();
@@ -450,6 +476,7 @@ function longToneWidget(root) {
   const idle = () => { out.textContent = '選好速度和拍數，按下開始。'; };
 
   function start() {
+    widgetStart('flute_long_tone');
     run = play({
       bpm,
       // 音色在排程當下才讀取，播放中切換立刻生效。
@@ -511,6 +538,7 @@ function buildDrawer() {
   el.addEventListener('click', e => {
     // 抽屜裡的「另開完整版」不能再被攔下來。
     e.stopPropagation();
+    if (e.target.closest('a')) trackOnce('metronome_drawer_fullpage_click');
     const b = e.target.closest('[data-mm]');
     if (!b) return;
     if (b.dataset.mm === 'close') closeDrawer(); else setCollapsed(b.dataset.mm === 'collapse');
@@ -557,6 +585,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a');
   if (!a || !opensDrawer(e, a.getAttribute('href'))) return;
   e.preventDefault();
+  trackOnce('metronome_drawer_open', { trigger_location: drawerTrigger(a) });
   openDrawer(a);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') onEscape(); });

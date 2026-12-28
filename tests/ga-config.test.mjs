@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../assets/ga-config.js', import.meta.url), 'utf8');
 
-function run({ search = '', hostname = 'tingyumusic.com', stored = null } = {}) {
+function run({ search = '', hostname = 'tingyumusic.com', pathname = '/', stored = null } = {}) {
   const store = new Map();
   if (stored !== null) store.set('tt_internal', stored);
   const dataLayer = [];
@@ -14,7 +14,7 @@ function run({ search = '', hostname = 'tingyumusic.com', stored = null } = {}) 
     head: { appendChild(el) { appended.push(el); } },
     createElement() { return { async: false, src: '' }; }
   };
-  const window = { dataLayer, location: { search, hostname }, document };
+  const window = { dataLayer, location: { search, hostname, pathname }, document };
   const localStorage = {
     getItem(key) { return store.has(key) ? store.get(key) : null; },
     setItem(key, value) { store.set(key, value); },
@@ -57,4 +57,14 @@ test('the flag is stored on localhost but gtag is not loaded', () => {
   assert.equal(store.get('tt_internal'), '1');
   assert.equal(appended.length, 0);
   assert.equal(dataLayer.length, 0);
+});
+
+test('only the embedded metronome turns off the automatic page_view', () => {
+  const sendPageView = options => configCall(run(options).dataLayer)[2].send_page_view;
+
+  assert.equal(sendPageView({ pathname: '/tools/metronome/', search: '?embed=1' }), false);
+  assert.equal(sendPageView({ pathname: '/tools/metronome/', search: '' }), undefined);
+  assert.equal(sendPageView({ pathname: '/tools/metronome/', search: '?embed=0' }), undefined);
+  assert.equal(sendPageView({ pathname: '/', search: '?embed=1' }), undefined);
+  assert.equal(configCall(run({ pathname: '/tools/metronome/', search: '?embed=1', stored: '1' }).dataLayer)[2].traffic_type, 'internal');
 });
