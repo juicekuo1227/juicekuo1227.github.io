@@ -188,6 +188,21 @@ nav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.9);backdrop-fi
 .gallery .cell.closing{grid-column:1/-1}
 .gallery .cell.closing img{aspect-ratio:auto}
 
+.recital-photos{margin-top:clamp(2.4rem,4vw,3.4rem);text-align:center}
+.recital-photos-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,2.2vw,1.5rem);letter-spacing:.05em}
+.recital-photos-lead{color:var(--ink-soft);font-size:.95rem;max-width:34em;margin:.6rem auto 1.6rem}
+.recital-collage{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.recital-collage .shot{display:block;min-width:0;background:var(--paper);border:1px solid var(--line);padding:9px 9px 20px;transition:opacity .3s}
+.recital-collage .shot:hover{opacity:.88}
+.recital-collage .shot:focus-visible,.gallery-2026 .cell:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.recital-collage picture,.gallery-2026 picture{display:block}
+.recital-collage img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.recital-collage .shot-main{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.recital-collage .shot-main picture{flex:1;position:relative}
+.recital-collage .shot-main img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:center 60%}
+.res-recital-2026{margin-top:1.6rem}
+.gallery.gallery-2026{grid-template-columns:repeat(5,1fr)}
+
 .award-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.5rem,2.5vw,2.4rem)}
 .award-card h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;text-align:left;letter-spacing:.08em;line-height:1.4;min-height:2.6em;display:flex;align-items:center;justify-content:flex-start;padding-bottom:1rem;margin-bottom:1.2rem;border-bottom:1px solid var(--gold);color:var(--wine)}
 .award-card h3 .h3-zh{font-size:.78em;letter-spacing:.04em}
@@ -309,9 +324,18 @@ footer small{color:#a89878;letter-spacing:.08em}
   .gallery{grid-template-columns:repeat(2,1fr)}
   .gallery .cell:last-child{grid-column:1/-1}
   .gallery .cell:last-child img{aspect-ratio:auto}
+  .gallery.gallery-2026{grid-template-columns:repeat(2,1fr)}
+  .gallery.gallery-2026 .cell:last-child{grid-column:auto}
+  .gallery.gallery-2026 .cell:last-child img{aspect-ratio:3/2}
   .situations{grid-template-columns:1fr;gap:1.2rem}
 }
 @media(max-width:600px){
+  .recital-collage{grid-template-columns:repeat(2,1fr);gap:12px}
+  .recital-collage .shot{padding:6px 6px 12px}
+  .recital-collage .shot-main{grid-row:auto;display:block}
+  .recital-collage .shot-main img{position:static;height:auto;aspect-ratio:3/2}
+  .gallery.gallery-2026{gap:12px}
+  .gallery.gallery-2026 .cell{padding:6px 6px 12px}
   .video-grid{grid-template-columns:1fr 1fr;gap:1rem}
   .aw-top{display:block}
   .aw-toggle{width:100%;justify-content:space-between;min-height:44px;margin-top:1rem;padding:.7rem .9rem;border:1px solid var(--gold);border-radius:10px;background:var(--paper);font-size:.9rem}
@@ -464,6 +488,17 @@ footer small{color:#a89878;letter-spacing:.08em}
   </div>
 </article>
 
+<div class="recital-photos" data-lightbox-group="recital-2026">
+  <h4 class="recital-photos-title">那天的舞台，留在照片裡</h4>
+  <p class="recital-photos-lead">曲子聽過了，再看看那天的模樣。有人很專心，有人笑得好開心。點一張，就能慢慢往下翻。</p>
+  <div class="recital-collage"><a class="shot shot-main" href="assets/recital-2026/01-1600.jpg" data-full="assets/recital-2026/01-1600.webp" aria-label="放大 2026 發表會：演出者大合照"><picture><source type="image/webp" srcset="assets/recital-2026/01-800.webp 800w, assets/recital-2026/01-1600.webp 1600w" sizes="(max-width:600px) 92vw, 560px"><img src="assets/recital-2026/01-800.jpg" srcset="assets/recital-2026/01-800.jpg 800w, assets/recital-2026/01-1600.jpg 1600w" sizes="(max-width:600px) 92vw, 560px" alt="2026 發表會：演出者大合照" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="shot" href="assets/recital-2026/05-1600.jpg" data-full="assets/recital-2026/05-1600.webp" aria-label="放大 2026 發表會：暖色木牆前的鋼琴獨奏"><picture><source type="image/webp" srcset="assets/recital-2026/05-800.webp"><img src="assets/recital-2026/05-800.jpg" alt="2026 發表會：暖色木牆前的鋼琴獨奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="shot" href="assets/recital-2026/08-1600.jpg" data-full="assets/recital-2026/08-1600.webp" aria-label="放大 2026 發表會：長笛與鋼琴伴奏"><picture><source type="image/webp" srcset="assets/recital-2026/08-800.webp"><img src="assets/recital-2026/08-800.jpg" alt="2026 發表會：長笛與鋼琴伴奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="shot" href="assets/recital-2026/07-1600.jpg" data-full="assets/recital-2026/07-1600.webp" aria-label="放大 2026 發表會：穿藍色禮服的長笛獨奏"><picture><source type="image/webp" srcset="assets/recital-2026/07-800.webp"><img src="assets/recital-2026/07-800.jpg" alt="2026 發表會：穿藍色禮服的長笛獨奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="shot" href="assets/recital-2026/09-1600.jpg" data-full="assets/recital-2026/09-1600.webp" aria-label="放大 2026 發表會：節目單封面上的貓咪插畫"><picture><source type="image/webp" srcset="assets/recital-2026/09-800.webp"><img src="assets/recital-2026/09-800.jpg" alt="2026 發表會：節目單封面上的貓咪插畫" width="800" height="533" loading="lazy" decoding="async"></picture></a></div>
+</div>
+
+    <details class="res-recital res-recital-2026" id="gallery-2026" data-lightbox-group="recital-2026" data-lightbox-album>
+      <summary>展開 2026 發表會完整相簿（10 張）</summary>
+      <div class="gallery gallery-2026"><a class="cell" href="assets/recital-2026/01-1600.jpg" data-full="assets/recital-2026/01-1600.webp" aria-label="放大 2026 發表會：演出者大合照"><picture><source type="image/webp" srcset="assets/recital-2026/01-800.webp"><img src="assets/recital-2026/01-800.jpg" alt="2026 發表會：演出者大合照" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/02-1600.jpg" data-full="assets/recital-2026/02-1600.webp" aria-label="放大 2026 發表會：穿白洋裝的鋼琴獨奏"><picture><source type="image/webp" srcset="assets/recital-2026/02-800.webp"><img src="assets/recital-2026/02-800.jpg" alt="2026 發表會：穿白洋裝的鋼琴獨奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/03-1600.jpg" data-full="assets/recital-2026/03-1600.webp" aria-label="放大 2026 發表會：長笛與鋼琴合奏的舞台全景"><picture><source type="image/webp" srcset="assets/recital-2026/03-800.webp"><img src="assets/recital-2026/03-800.jpg" alt="2026 發表會：長笛與鋼琴合奏的舞台全景" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/04-1600.jpg" data-full="assets/recital-2026/04-1600.webp" aria-label="放大 2026 發表會：長笛與法國號合奏"><picture><source type="image/webp" srcset="assets/recital-2026/04-800.webp"><img src="assets/recital-2026/04-800.jpg" alt="2026 發表會：長笛與法國號合奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/05-1600.jpg" data-full="assets/recital-2026/05-1600.webp" aria-label="放大 2026 發表會：暖色木牆前的鋼琴獨奏"><picture><source type="image/webp" srcset="assets/recital-2026/05-800.webp"><img src="assets/recital-2026/05-800.jpg" alt="2026 發表會：暖色木牆前的鋼琴獨奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/06-1600.jpg" data-full="assets/recital-2026/06-1600.webp" aria-label="放大 2026 發表會：穿深色西裝的長笛獨奏"><picture><source type="image/webp" srcset="assets/recital-2026/06-800.webp"><img src="assets/recital-2026/06-800.jpg" alt="2026 發表會：穿深色西裝的長笛獨奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/07-1600.jpg" data-full="assets/recital-2026/07-1600.webp" aria-label="放大 2026 發表會：穿藍色禮服的長笛獨奏"><picture><source type="image/webp" srcset="assets/recital-2026/07-800.webp"><img src="assets/recital-2026/07-800.jpg" alt="2026 發表會：穿藍色禮服的長笛獨奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/08-1600.jpg" data-full="assets/recital-2026/08-1600.webp" aria-label="放大 2026 發表會：長笛與鋼琴伴奏"><picture><source type="image/webp" srcset="assets/recital-2026/08-800.webp"><img src="assets/recital-2026/08-800.jpg" alt="2026 發表會：長笛與鋼琴伴奏" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/09-1600.jpg" data-full="assets/recital-2026/09-1600.webp" aria-label="放大 2026 發表會：節目單封面上的貓咪插畫"><picture><source type="image/webp" srcset="assets/recital-2026/09-800.webp"><img src="assets/recital-2026/09-800.jpg" alt="2026 發表會：節目單封面上的貓咪插畫" width="800" height="533" loading="lazy" decoding="async"></picture></a><a class="cell" href="assets/recital-2026/10-1600.jpg" data-full="assets/recital-2026/10-1600.webp" aria-label="放大 2026 發表會：會後比愛心的合影"><picture><source type="image/webp" srcset="assets/recital-2026/10-800.webp"><img src="assets/recital-2026/10-800.jpg" alt="2026 發表會：會後比愛心的合影" width="800" height="533" loading="lazy" decoding="async"></picture></a></div>
+    </details>
+
     <details class="res-awards" id="awards">
       <summary>
         <div class="aw-top"><span class="aw-title">檢定、比賽與音樂班錄取紀錄</span><span class="aw-toggle"><span class="aw-label-open">點擊展開 <span id="award-count">27 筆</span>完整紀錄</span><span class="aw-label-close">收起完整紀錄</span><span class="qi" aria-hidden="true"></span></span></div>
@@ -472,7 +507,7 @@ footer small{color:#a89878;letter-spacing:.08em}
       <div class="award-cols" id="award-cols"><div class="award-card"><h3>ABRSM <span class="h3-zh">英國皇家音樂檢定</span></h3><ul><li>劉*汶 - 長笛三級榮獲優良</li><li>黃*安 - 鋼琴三級榮獲優秀</li><li>谷*蓁 - 長笛二級榮獲優良</li><li>孫*嫻 - 長笛一級榮獲優秀</li><li>香* - 鋼琴四級榮獲優良</li><li>張*珺 - 長笛三級合格</li><li>黃*恩 - 鋼琴三級榮獲優良</li><li>黃*安 - 鋼琴二級榮獲優良</li><li>林*恩 - 長笛二級榮獲優良</li><li>林*芸 - 長笛二級榮獲優良</li><li>紀*怡 - 長笛三級榮獲優良</li></ul></div><div class="award-card"><h3>Yamaha <span class="h3-zh">音樂檢定</span></h3><ul><li>谷*蓁 - 長笛檢定 10 級</li><li>陳*瑀 - 鋼琴檢定 11 級</li><li>楊*縈 - 鋼琴檢定 13 級</li><li>蔡*縈 - 鋼琴檢定 13 級</li><li>簡*羽 - 鋼琴檢定 13 級</li><li>王*棠 - 鋼琴檢定 13 級</li><li>李*倢 - 鋼琴檢定 13 級</li><li>張*奕 - 鋼琴檢定 11 級</li></ul></div><div class="award-card"><h3>比賽</h3><ul><li>孫*嫻參加 2026 歐朵盃長笛比賽榮獲第一名</li><li>陳*瑀參加首都盃鋼琴比賽榮獲特優</li><li>黃*安參加希朵夫古典鋼琴比賽榮獲第四名</li><li>王*可參加法雅盃流行鋼琴比賽榮獲第二名</li><li>張*珺參加歐洲盃長笛比賽榮獲第二名</li><li>李*倢參加布拉格古典鋼琴比賽成績優良</li></ul></div><div class="award-card"><h3>音樂班 / 樂團</h3><ul><li>孫*嫻錄取青年管樂團少年二團 - 長笛分部</li><li>曾*恩考上敦化國小音樂班 - 長笛副修</li></ul></div></div>
     </details>
 
-    <details class="res-recital" id="recital">
+    <details class="res-recital" id="recital" data-lightbox-group="recital-2025" data-lightbox-album>
       <summary id="recital-title">2025 郭老師音樂發表會相簿</summary>
       <div class="gallery" id="gallery"><a class="cell closing" href="assets/gallery-11.jpg" data-full="assets/gallery-11.jpg" aria-label="2025 發表會相片 1"><img src="assets/gallery-11.jpg" alt="2025 發表會相片 1" width="900" height="392" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-02.jpg" data-full="assets/gallery-02.jpg" aria-label="2025 發表會相片 2"><img src="assets/thumb-02.jpg" alt="2025 發表會相片 2" width="900" height="600" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-03.jpg" data-full="assets/gallery-03.jpg" aria-label="2025 發表會相片 3"><img src="assets/thumb-03.jpg" alt="2025 發表會相片 3" width="600" height="600" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-04.jpg" data-full="assets/gallery-04.jpg" aria-label="2025 發表會相片 4"><img src="assets/thumb-04.jpg" alt="2025 發表會相片 4" width="600" height="600" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-05.jpg" data-full="assets/gallery-05.jpg" aria-label="2025 發表會相片 5"><img src="assets/thumb-05.jpg" alt="2025 發表會相片 5" width="600" height="600" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-06.jpg" data-full="assets/gallery-06.jpg" aria-label="2025 發表會相片 6"><img src="assets/thumb-06.jpg" alt="2025 發表會相片 6" width="600" height="600" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-07.jpg" data-full="assets/gallery-07.jpg" aria-label="2025 發表會相片 7"><img src="assets/thumb-07.jpg" alt="2025 發表會相片 7" width="600" height="600" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-08.jpg" data-full="assets/gallery-08.jpg" aria-label="2025 發表會相片 8"><img src="assets/thumb-08.jpg" alt="2025 發表會相片 8" width="600" height="600" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-09.jpg" data-full="assets/gallery-09.jpg" aria-label="2025 發表會相片 9"><img src="assets/thumb-09.jpg" alt="2025 發表會相片 9" width="900" height="600" loading="lazy" decoding="async"></a><a class="cell" href="assets/gallery-10.jpg" data-full="assets/gallery-10.jpg" aria-label="2025 發表會相片 10"><img src="assets/gallery-10.jpg" alt="2025 發表會相片 10" width="900" height="385" loading="lazy" decoding="async"></a></div>
     </details>
@@ -627,20 +662,39 @@ document.getElementById('year').textContent=new Date().getFullYear();
   nav.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 })();
 
-/* ───── 相片燈箱 ───── */
+/* ───── 相片燈箱（各年度相簿獨立翻頁） ───── */
 (function(){
-  var cells=Array.prototype.slice.call(document.querySelectorAll('.gallery .cell'));
-  var box=document.getElementById('lightbox'); if(!cells.length||!box)return;
-  var img=box.querySelector('.lb-img'), cap=box.querySelector('.lb-cap');
-  var cur=0;
-  var slides=cells.map(function(a){return {src:a.getAttribute('data-full'),cap:a.querySelector('img').getAttribute('alt')};});
-  function show(i){cur=(i+slides.length)%slides.length;img.setAttribute('src',slides[cur].src);img.setAttribute('alt',slides[cur].cap);cap.textContent=slides[cur].cap;}
-  function open(i){show(i);box.hidden=false;document.body.style.overflow='hidden';}
-  function close(){box.hidden=true;document.body.style.overflow='';img.setAttribute('src','');}
-  cells.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();open(i);});});
+  var box=document.getElementById('lightbox'); if(!box)return;
+  var img=box.querySelector('.lb-img'), cap=box.querySelector('.lb-cap'), closeBtn=box.querySelector('.lb-close');
+  var albums={};
+  document.querySelectorAll('[data-lightbox-album]').forEach(function(el){
+    albums[el.getAttribute('data-lightbox-group')]=Array.prototype.map.call(el.querySelectorAll('a[data-full]'),function(a){
+      return {src:a.getAttribute('data-full'),fallback:a.getAttribute('href'),cap:a.querySelector('img').getAttribute('alt')};
+    });
+  });
+  var slides=[], cur=0, opener=null;
+  function show(i){
+    cur=(i+slides.length)%slides.length;
+    var s=slides[cur];
+    img.onerror=function(){img.onerror=null;img.setAttribute('src',s.fallback);};
+    img.setAttribute('src',s.src);img.setAttribute('alt',s.cap);
+    cap.textContent=(cur+1)+' / '+slides.length+'　'+s.cap;
+  }
+  function open(group,src,from){
+    slides=albums[group];opener=from;
+    var i=0;slides.forEach(function(s,n){if(s.src===src)i=n;});
+    show(i);box.hidden=false;document.body.style.overflow='hidden';closeBtn.focus();
+  }
+  function close(){box.hidden=true;document.body.style.overflow='';img.onerror=null;img.setAttribute('src','');if(opener)opener.focus({preventScroll:true});}
+  document.querySelectorAll('[data-lightbox-group] a[data-full]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      open(a.closest('[data-lightbox-group]').getAttribute('data-lightbox-group'),a.getAttribute('data-full'),a);
+    });
+  });
   box.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
   box.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
-  box.querySelector('.lb-close').addEventListener('click',close);
+  closeBtn.addEventListener('click',close);
   box.addEventListener('click',function(e){if(e.target===box||e.target.classList.contains('lb-stage'))close();});
   document.addEventListener('keydown',function(e){if(box.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);});
 })();
