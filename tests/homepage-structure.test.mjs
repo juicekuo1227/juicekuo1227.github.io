@@ -100,3 +100,15 @@ test('recital gallery renders valid thumbnail paths and landscape bookends', () 
     'assets/gallery-10.jpg',
   ]);
 });
+
+test('results run from 2026 photos to the collapsed 2025 album to the awards and CTA', () => {
+  const results = homepage.match(/<section class="results"[\s\S]*?<\/section>/)?.[0] || '';
+  const marks = ['id="videos"', 'id="recital-2026"', 'class="recital-photos"', 'id="gallery-2026"', 'id="recital"', 'id="awards"', 'class="res-cta"'];
+  const positions = marks.map(mark => results.indexOf(mark));
+
+  assert.ok(positions.every(at => at >= 0), positions.join());
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+  for (const id of ['gallery-2026', 'recital', 'awards']) {
+    assert.doesNotMatch(results.match(new RegExp(`<details[^>]*id="${id}"[^>]*>`))[0], /\sopen\b/);
+  }
+});
