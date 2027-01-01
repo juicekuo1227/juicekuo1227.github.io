@@ -96,3 +96,11 @@ footer{background:var(--mint);color:var(--ink);border-top:2px dotted #a6bdb5;pad
 /* Primary navigation */
 .nav-links a{white-space:nowrap}
 @media(min-width:861px) and (max-width:1000px){.nav-links{gap:11px;letter-spacing:0}.nav-in{gap:10px}.nav-cta{padding:8px 12px}}
+.res-recital.res-recital-2026>summary{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;min-height:48px;margin-inline:auto;padding:10px 30px;list-style:none;font-size:16px;letter-spacing:.08em;color:var(--ink);background:#fbf0df;border:1.5px solid #c98f5a;border-radius:999px;transition:background-color .2s,border-color .2s}
+.res-recital-2026>summary::-webkit-details-marker{display:none}
+.res-recital-2026>summary::after{content:"";width:7px;height:7px;border:solid #a8643a;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.res-recital-2026[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.res-recital.res-recital-2026>summary:hover{background:#f6e2c4;border-color:#a8643a}
+.res-recital.res-recital-2026>summary:focus-visible{outline:2px solid #a8643a;outline-offset:4px}
+.res-recital-2026 .more-close,.res-recital-2026[open] .more-open{display:none}
+.res-recital-2026[open] .more-close{display:inline}

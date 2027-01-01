@@ -43,7 +43,7 @@ test('five collage picks and the other 19 in the album never overlap and cover a
   assert.equal(all.length, 24);
   assert.deepEqual([...all].sort(), ids);
   assert.deepEqual(all, [...numbers(collage), ...numbers(album)]);
-  assert.match(homepage, /<details class="res-recital res-recital-2026" id="gallery-2026"[^>]*>\s*<summary>展開其餘 19 張 2026 發表會照片（共 24 張）/);
+  assert.match(homepage, /<details class="res-recital res-recital-2026" id="gallery-2026"[^>]*>\s*<summary><span class="more-open">看更多照片<\/span><span class="more-close">收合照片<\/span><\/summary>/);
   assert.doesNotMatch(homepage, /id="gallery-2026"[^>]*\sopen\b/);
 });
 
