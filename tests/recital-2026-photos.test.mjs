@@ -4,13 +4,14 @@ import test from 'node:test';
 
 const homepage = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const dir = new URL('../assets/recital-2026/', import.meta.url);
-const ids = Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, '0'));
+const ids = Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(2, '0'));
 const files = ids.flatMap(id => ['800', '1600'].flatMap(w => [`${id}-${w}.jpg`, `${id}-${w}.webp`]));
 const collage = homepage.match(/<div class="recital-collage">([\s\S]*?)<\/div>/)?.[1] || '';
 const album = homepage.match(/<div class="gallery gallery-2026">([\s\S]*?)<\/div>/)?.[1] || '';
 const numbers = html => [...html.matchAll(/data-full="assets\/recital-2026\/(\d\d)-1600\.webp"/g)].map(m => m[1]);
 
-test('ten photos ship as 800 and 1600 WebP and JPG, with neutral names only', () => {
+test('all 24 photos ship as 800 and 1600 WebP and JPG, with neutral names only', () => {
+  assert.equal(files.length, 96);
   assert.deepEqual(readdirSync(dir).sort(), [...files].sort());
 });
 
@@ -33,23 +34,33 @@ test('photos carry no EXIF, XMP, ICC or IPTC metadata', () => {
   }
 });
 
-test('collage shows five picks and the collapsed album holds all ten in order', () => {
+test('five collage picks and the other 19 in the album never overlap and cover all 24', () => {
   assert.deepEqual(numbers(collage), ['01', '05', '08', '07', '09']);
-  assert.deepEqual(numbers(album), ids);
-  assert.match(homepage, /<details class="res-recital res-recital-2026" id="gallery-2026"[^>]*>\s*<summary>展開 2026 發表會完整相簿（10 張）/);
+  assert.deepEqual(numbers(album),
+    ['11', '02', '12', '13', '14', '03', '15', '16', '17', '04', '18', '19', '20', '06', '21', '22', '23', '24', '10']);
+  // The lightbox list is every 2026 link in document order, so this is also its content.
+  const all = numbers(homepage);
+  assert.equal(all.length, 24);
+  assert.deepEqual([...all].sort(), ids);
+  assert.deepEqual(all, [...numbers(collage), ...numbers(album)]);
+  assert.match(homepage, /<details class="res-recital res-recital-2026" id="gallery-2026"[^>]*>\s*<summary>展開其餘 19 張 2026 發表會照片（共 24 張）/);
   assert.doesNotMatch(homepage, /id="gallery-2026"[^>]*\sopen\b/);
 });
 
-test('2026 images are lazy, sized, and described without student names', () => {
+test('every 2026 image is lazy, sized, and captioned only with the event name', () => {
   const images = [...`${collage}${album}`.matchAll(/<img [^>]+>/g)].map(m => m[0]);
-  assert.equal(images.length, 15);
-  const allowed = new Set(['演出者大合照', '穿白洋裝的鋼琴獨奏', '長笛與鋼琴合奏的舞台全景', '長笛與法國號合奏',
-    '暖色木牆前的鋼琴獨奏', '穿深色西裝的長笛獨奏', '穿藍色禮服的長笛獨奏', '長笛與鋼琴伴奏',
-    '節目單封面上的貓咪插畫', '會後比愛心的合影']);
+  assert.equal(images.length, 24);
   for (const tag of images) {
     assert.match(tag, /width="800" height="533" loading="lazy" decoding="async"/);
-    assert.ok(allowed.has(tag.match(/alt="2026 發表會：([^"]+)"/)?.[1]), tag);
+    assert.equal(tag.match(/alt="([^"]*)"/)?.[1], '2026音樂發表會', tag);
   }
+  const labels = [...`${collage}${album}`.matchAll(/aria-label="([^"]*)"/g)].map(m => m[1]);
+  assert.deepEqual(labels, ids.map((_, i) => `放大 2026音樂發表會 第 ${i + 1} 張`));
+});
+
+test('the 2025 album keeps its ten photos', () => {
+  const old = homepage.match(/<div class="gallery" id="gallery">([\s\S]*?)<\/div>/)?.[1] || '';
+  assert.equal([...old.matchAll(/data-full="assets\/gallery-/g)].length, 10);
 });
 
 test('lightbox albums are grouped by year with one canonical list each', () => {
